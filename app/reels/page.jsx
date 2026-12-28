@@ -1,6 +1,7 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Bookmark, ChevronDown, ChevronUp, Clapperboard, Heart, Volume2, VolumeX } from 'lucide-react';
 import Sidebar from '@/components/Sidebar';
 import Avatar from '@/components/Avatar';
@@ -15,6 +16,7 @@ import { putCachedReel } from '@/lib/offline/db';
 const LIKES_KEY = 'merit-reel-likes';
 
 export default function ReelsPage() {
+  const router = useRouter();
   const session = useSession();
   const following = useFollowing();
   const savedIds = useSavedPosts();
@@ -91,6 +93,7 @@ export default function ReelsPage() {
     return () => io.disconnect();
   }, [reels, muted, fetchPlayback]);
 
+  const openCreateReel = () => router.push('/reels/create');
   const scrollByOne = (dir) => scrollerRef.current?.scrollBy({ top: dir * scrollerRef.current.clientHeight, behavior: 'smooth' });
 
   const toggleLike = (reel) => {
@@ -129,7 +132,7 @@ export default function ReelsPage() {
               <p className="mt-1 max-w-sm text-center text-[14px] text-white/70">
                 Be the first to publish a reel. Videos are stored privately and played through secure signed links.
               </p>
-              <Link href="/reels/create" className="primary-btn mt-4">Create reel</Link>
+              <button type="button" className="primary-btn mt-4" onClick={openCreateReel}>Create reel</button>
             </section>
           )}
           {reels.map((reel, idx) => {
@@ -205,7 +208,7 @@ export default function ReelsPage() {
             <button type="button" onClick={() => scrollByOne(1)} aria-label="Next reel"><ChevronDown size={22} /></button>
           </div>
         )}
-        <Link href="/reels/create" className="primary-btn reel-create-fab">Create reel</Link>
+        <button type="button" className="primary-btn reel-create-fab" onClick={openCreateReel} aria-label="Create a reel">Create reel</button>
       </main>
     </div>
   );

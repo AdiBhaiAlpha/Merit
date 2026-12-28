@@ -13,7 +13,7 @@
 | `/explore` | Trending public posts & photo sharing | `app/explore/layout.jsx` | `0.9` | Inherited `Organization`/`WebSite` |
 | `/reels` | Vertical short videos (public Reels only; R2 stays private) | `app/reels/layout.jsx` | `0.8` | Inherited |
 | `/marketplace` | Local buying & selling (BDT `৳`, categories, condition) | `app/marketplace/layout.jsx` | `0.8` | Inherited |
-| `/get-app` | Official Android APK (`v1.0.0`, `Android 5.0+`) & PWA install | `app/get-app/layout.jsx` | `0.7` | `MobileApplication` (no fake ratings) |
+| `/get-app` | Official Android APK (`v1.0.1`, `Android 5.0+`) & PWA install | `app/get-app/layout.jsx` | `0.7` | `MobileApplication` (no fake ratings) |
 | `/legal/privacy` | Privacy, data storage, anonymous mode | `app/legal/[doc]/layout.jsx` | `0.3` | `BreadcrumbList` |
 | `/legal/terms` | Account rules, age 13+, community responsibility | `app/legal/[doc]/layout.jsx` | `0.3` | `BreadcrumbList` |
 | `/legal/advertising` | First-party notices, no sale of data | `app/legal/[doc]/layout.jsx` | `0.2` | `BreadcrumbList` |

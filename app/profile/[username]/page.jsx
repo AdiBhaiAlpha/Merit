@@ -76,8 +76,6 @@ export default function ProfilePage() {
   const editInitialRef = useRef('');
   const dirtyRef = useRef(false);
   const [previewOpen, setPreviewOpen] = useState(false);
-  const isDirty = editOpen && editInitialRef.current !== JSON.stringify({ ...editForm, avatar: editAvatar, cover: editCover });
-  dirtyRef.current = isDirty;
   const closeEditor = () => {
     if (dirtyRef.current && !window.confirm('You have unsaved changes. Close without saving?')) return;
     setEditOpen(false);
@@ -89,6 +87,10 @@ export default function ProfilePage() {
   const [editBusy, setEditBusy] = useState('');
   const [editMsg, setEditMsg] = useState('');
   const [editErr, setEditErr] = useState('');
+
+  // Evaluate dirty state only after the form state hooks have initialized.
+  const isDirty = editOpen && editInitialRef.current !== JSON.stringify({ ...editForm, avatar: editAvatar, cover: editCover });
+  dirtyRef.current = isDirty;
 
   useEffect(() => {
     setPinnedId(getPinnedPostId(username));

@@ -273,12 +273,12 @@ export default function ChatPane({ otherUsername, showBack = false }) {
       // Conversation index for BOTH sides: my latest + their unread counter.
       patchConversation(me, convId, {
         withUsername: otherUsername, withName: other?.name || otherUsername, avatar: other?.avatar || '',
-        lastMessage: text, lastAt: ts, unreadCount: 0, lastReadAt: ts,
+        lastMessage: text, lastFrom: me, lastAt: ts, unreadCount: 0, lastReadAt: ts,
       });
       const theirExisting = await getConversation(otherUsername, convId).catch(() => null);
       patchConversation(otherUsername, convId, {
         withUsername: me, withName: session?.name || me, avatar: session?.avatar || '',
-        lastMessage: text, lastAt: ts, unreadCount: (theirExisting?.unreadCount || 0) + 1,
+        lastMessage: text, lastFrom: me, lastAt: ts, unreadCount: (theirExisting?.unreadCount || 0) + 1,
       });
       notifyUnreadChanged();
     } catch {

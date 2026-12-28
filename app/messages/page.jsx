@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { MessageCircle, Search, SearchX, UsersRound } from 'lucide-react';
+import { MessageCircle, Plus, Search, SearchX, UsersRound } from 'lucide-react';
 import Avatar from '@/components/Avatar';
 import Reveal from '@/components/Reveal';
 import ChatPane from '@/components/ChatPane';
@@ -20,6 +20,7 @@ export default function MessagesPage() {
   });
   const [presenceMap, setPresenceMap] = useState({});
   const listScrollRef = useRef(null);
+  const searchRef = useRef(null);
   const restoredRef = useRef(false);
   const convSigRef = useRef('');
   const convsLoadedRef = useRef(false);
@@ -87,7 +88,7 @@ export default function MessagesPage() {
 
   const openChat = (username) => {
     // Mobile: full-page chat. Desktop: inline pane on the right.
-    if (typeof window !== 'undefined' && window.matchMedia('(max-width: 860px)').matches) {
+    if (typeof window !== 'undefined' && window.matchMedia('(max-width: 900px)').matches) {
       router.push(`/messages/${username}`);
     } else {
       setSelected(username);
@@ -107,11 +108,28 @@ export default function MessagesPage() {
     <main className="messages-shell">
       {/* Conversation list */}
       <section className="messages-list glass-card" aria-label="Conversation list">
-        <div className="p-4 pb-3">
-          <h1 className="page-title !text-[22px]">Message</h1>
-          <div className="conv-search mt-3">
+        <div className="messages-list-head">
+          <div className="flex items-center justify-between gap-2">
+            <h1 className="page-title !text-[22px]">Messages</h1>
+            <button
+              type="button"
+              className="icon-btn messages-new-btn"
+              aria-label="Start a new message"
+              title="Start a new message"
+              onClick={() => {
+                setFilter('');
+                try { sessionStorage.removeItem('merit-messages-filter'); } catch {}
+                searchRef.current?.focus();
+                listScrollRef.current?.scrollTo({ top: listScrollRef.current.scrollHeight, behavior: 'smooth' });
+              }}
+            >
+              <Plus size={19} />
+            </button>
+          </div>
+          <p className="messages-list-caption">CHATS</p>
+          <div className="conv-search">
             <Search size={16} className="shrink-0 text-[var(--ink3)]" />
-            <input value={filter} onChange={(e) => { setFilter(e.target.value); try { sessionStorage.setItem('merit-messages-filter', e.target.value); } catch {} }} placeholder="Search by name..." aria-label="Search conversations" />
+            <input ref={searchRef} value={filter} onChange={(e) => { setFilter(e.target.value); try { sessionStorage.setItem('merit-messages-filter', e.target.value); } catch {} }} placeholder="Search Messenger" aria-label="Search conversations" />
           </div>
         </div>
 
@@ -131,13 +149,13 @@ export default function MessagesPage() {
                   <Reveal key={c.id} delay={Math.min(i * 40, 200)}>
                     <button type="button" onClick={() => openChat(c.withUsername)} className={`conv-row w-full text-left ${unread ? 'is-unread' : ''} ${isSel ? 'is-selected' : ''}`} aria-label={`Chat with ${c.withName}${unread ? `, ${c.unreadCount} unread` : ''}`}>
                       <span className="relative shrink-0">
-                        <Avatar name={c.withName} src={c.avatar} size={50} />
+                        <Avatar name={c.withName} src={c.avatar} size={44} />
                         {presenceMap[c.withUsername] && <span className="online-dot" aria-label="Online" />}
                         {unread && <span className="unread-badge">{c.unreadCount}</span>}
                       </span>
                       <span className="min-w-0 flex-1">
                         <b className={`block truncate text-[15px] ${unread ? 'text-[var(--ink)]' : 'text-[var(--ink2)] font-bold'}`}>{c.withName}</b>
-                        <small className={`block truncate text-[13px] ${unread ? 'font-bold text-[var(--ink)]' : 'text-[var(--ink3)]'}`}>{c.lastMessage || 'Send a message'}</small>
+                        <small className={`block truncate text-[13px] ${unread ? 'font-bold text-[var(--ink)]' : 'text-[var(--ink3)]'}`}>{c.lastFrom && session.username && c.lastFrom.toLowerCase() === session.username.toLowerCase() ? `You: ${c.lastMessage || ''}` : c.lastMessage || 'Send a message'}</small>
                       </span>
                       <span className="flex shrink-0 flex-col items-end gap-1.5">
                         <small className={`text-[12px] ${unread ? 'font-bold text-[var(--cmyk-m)]' : 'text-[var(--ink3)]'}`}>{c.lastAt ? timeAgo(c.lastAt) : ''}</small>
@@ -156,7 +174,7 @@ export default function MessagesPage() {
               <div className="mt-2 grid gap-1">
                 {visiblePeople.map((u) => (
                   <button key={u.username} type="button" onClick={() => openChat(u.username)} className="conv-row w-full text-left">
-                    <Avatar name={u.name} src={u.avatar} size={42} />
+                    <Avatar name={u.name} src={u.avatar} size={40} />
                     <span className="min-w-0">
                       <b className="block truncate text-[14.5px] text-[var(--ink)]">{u.name}</b>
                       <small className="block truncate text-[12.5px] text-[var(--ink3)]">@{u.username}</small>

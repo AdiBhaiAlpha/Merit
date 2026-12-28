@@ -10,7 +10,7 @@
 - **Key Alias:** `merit-release`
 - **Algorithm & Key Size:** RSA 2048-bit
 - **Validity:** 10,000 days
-- **Current Version:** `1.0.2` (`versionCode 3`)
+- **Current Version:** `1.0.3` (`versionCode 4`)
 
 ## Gradle Configuration
 `android/app/build.gradle` reads release signing credentials from `android/keystore.properties` (git-ignored).

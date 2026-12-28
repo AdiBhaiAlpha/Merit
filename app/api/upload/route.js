@@ -111,14 +111,22 @@ export async function POST(request) {
     outgoing.append('image', file, file.name || 'image.jpg');
 
     let upstream;
-    try {
-      upstream = await fetch(`https://api.imgbb.com/1/upload?key=${encodeURIComponent(apiKey)}`, {
-        method: 'POST',
-        body: outgoing,
-        signal: AbortSignal.timeout(25000),
-      });
-    } catch (fetchErr) {
-      const isTimeout = fetchErr?.name === 'TimeoutError' || fetchErr?.name === 'AbortError';
+    let lastFetchErr = null;
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      try {
+        // eslint-disable-next-line no-await-in-loop
+        upstream = await fetch(`https://api.imgbb.com/1/upload?key=${encodeURIComponent(apiKey)}`, {
+          method: 'POST',
+          body: outgoing,
+          signal: AbortSignal.timeout(45000),
+        });
+        break;
+      } catch (fetchErr) {
+        lastFetchErr = fetchErr;
+      }
+    }
+    if (!upstream) {
+      const isTimeout = lastFetchErr?.name === 'TimeoutError' || lastFetchErr?.name === 'AbortError';
       return fail(
         request,
         504,

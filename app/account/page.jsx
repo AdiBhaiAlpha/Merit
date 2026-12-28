@@ -141,22 +141,22 @@ function AccountCenterContent() {
       <main className="min-w-0">
         {/* Account Identity Header Card */}
         <section className="glass-card mb-4">
-          <div className="flex flex-wrap items-center gap-3.5">
+          <div className="account-head flex flex-wrap items-center gap-3.5">
             <Avatar name={session.name} src={session.avatar} size={62} />
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-[22px] font-extrabold text-[var(--g900)]">{session.name}</h1>
+                <h1 className="page-title">{session.name}</h1>
                 <span className="inline-flex items-center gap-1 rounded-full bg-[var(--g100)] px-2.5 py-0.5 text-[11.5px] font-bold text-[var(--g700)]">
                   <CheckCircle2 size={13} /> Active account
                 </span>
               </div>
-              <p className="text-[13.5px] text-[var(--ink3)]">
+              <p className="page-sub">
                 @{session.username}
                 {(userDoc?.email || session.email) ? ` · ${userDoc?.email || session.email}` : ''}
                 {isAnonymousSession(session) ? ' ·  · Anonymous mode on' : ''}
               </p>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="account-head-actions flex flex-wrap gap-2">
               <Link href={`/profile/${session.username}`} className="chip-btn">View profile</Link>
               <Link href="/settings" className="primary-btn">Settings</Link>
             </div>
@@ -167,17 +167,17 @@ function AccountCenterContent() {
         </section>
 
         {/* Tabs */}
-        <div className="feed-tabs mb-4" role="tablist" aria-label="Account Center sections">
+        <div className="account-tabs" role="tablist" aria-label="Account Center sections">
           {TABS.map(({ id, label, icon: Icon }) => (
             <button
               key={id}
               type="button"
               role="tab"
               aria-selected={tab === id}
-              className={`feed-tab flex items-center justify-center gap-1.5 ${tab === id ? 'is-active' : ''}`}
+              className={`profile-tab ${tab === id ? 'is-active' : ''}`}
               onClick={() => setTab(id)}
             >
-              <Icon size={15} /> <span className="max-[520px]:text-[12px]">{label}</span>
+              <Icon size={15} /> {label}
             </button>
           ))}
         </div>
@@ -189,10 +189,10 @@ function AccountCenterContent() {
               <RightPanel sections={['streak']} />
             </div>
             <section className="glass-card">
-              <h2 className="mb-3 flex items-center gap-2 text-[17px] font-extrabold text-[var(--g900)]">
+              <h2 className="dash-h2 flex items-center gap-2">
                 <Sparkles size={18} className="text-[var(--cmyk-m)]" /> Your personal insights
               </h2>
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <div className="dash-metrics account-stats">
                 {[
                   { label: 'Total posts', value: fmt(stats.posts), icon: BarChart3 },
                   { label: 'Reactions received', value: fmt(stats.reactions), icon: Heart },
@@ -203,10 +203,10 @@ function AccountCenterContent() {
                 ].map((s) => {
                   const Icon = s.icon;
                   return (
-                    <div key={s.label} className="stat-tile">
-                      <Icon size={17} className="text-[var(--g700)]" />
-                      <b className="text-[22px] font-extrabold text-[var(--g900)]">{s.value}</b>
-                      <small className="text-[12px] font-semibold text-[var(--ink3)]">{s.label}</small>
+                    <div key={s.label} className="glass-card dash-metric">
+                      <span className="dash-metric-icon"><Icon size={18} /></span>
+                      <b>{s.value}</b>
+                      <span>{s.label}</span>
                     </div>
                   );
                 })}
@@ -215,7 +215,7 @@ function AccountCenterContent() {
 
             <section className="glass-card">
               <div className="mb-2 flex items-center justify-between">
-                <h2 className="text-[16px] font-extrabold text-[var(--g900)]">Topics the algorithm has learned about you</h2>
+                <h2 className="dash-h2 mb-0">Topics the algorithm has learned about you</h2>
                 <Link href="/settings?tab=feed" className="text-[12.5px] font-bold text-[var(--g700)] hover:underline">Control →</Link>
               </div>
               {topTopics.length === 0 ? (
@@ -239,7 +239,7 @@ function AccountCenterContent() {
             </section>
 
             <section className="glass-card">
-              <h2 className="mb-3 flex items-center gap-2 text-[16px] font-extrabold text-[var(--g900)]">
+              <h2 className="dash-h2 flex items-center gap-2">
                 <Clock size={17} className="text-[var(--cmyk-c)]" /> Your active times (24 hours)
               </h2>
               <div className="flex h-24 items-end gap-1" aria-label="Activity over 24 hours">

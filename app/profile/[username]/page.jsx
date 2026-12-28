@@ -221,16 +221,57 @@ export default function ProfilePage() {
     setEditOpen(true);
   };
 
+  // Downscale large phone photos before upload so cover/avatar uploads do not
+  // time out on ImgBB. Falls back to the original file on any failure.
+  const resizeForUpload = async (rawFile, maxDim) => {
+    try {
+      const bitmap = await createImageBitmap(rawFile, { imageOrientation: 'from-image' }).catch(() => createImageBitmap(rawFile));
+      const scale = Math.min(1, maxDim / Math.max(bitmap.width, bitmap.height));
+      if (scale >= 1) { bitmap.close?.(); return rawFile; }
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(bitmap.width * scale);
+      canvas.height = Math.round(bitmap.height * scale);
+      canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      bitmap.close?.();
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.87));
+      if (!blob) return rawFile;
+      const name = rawFile.name.replace(/\.[^.]+$/, '') || (kind_isAvatar(maxDim) ? 'avatar' : 'cover');
+      return new File([blob], `${name}.jpg`, { type: 'image/jpeg' });
+    } catch { return rawFile; }
+    function kind_isAvatar(dim) { return dim <= 1080; }
+  };
+
   const handleUpload = async (file, kind) => {
     if (!file) return;
     setEditBusy(kind); setEditErr(''); setEditMsg('');
     try {
-      const url = await uploadImage(file, {
+      const prepared = await resizeForUpload(file, kind === 'cover' ? 1920 : 1080);
+      const url = await uploadImage(prepared, {
         operation: kind === 'cover' ? 'cover_upload' : 'avatar_upload',
         userId: user?.id || session?.id || '',
       });
       if (kind === 'avatar') setEditAvatar(url); else setEditCover(url);
-      setEditMsg('Photo uploaded. Tap Save changes to apply.');
+      // Apply immediately for real accounts: uploading used to require a
+      // second Save tap, which made successful uploads look like failures.
+      let saved = true;
+      if (user?.id && !String(user.id).startsWith('seed-')) {
+        try {
+          await patchUser(user.id, kind === 'avatar' ? { avatar: url } : { cover: url }, { throwOnError: true });
+          setUser((u) => ({ ...u, [kind]: url }));
+          if (kind === 'avatar' && mine && session) setSession({ ...session, avatar: url });
+          try {
+            const snap = JSON.parse(editInitialRef.current || '{}');
+            snap[kind] = url;
+            editInitialRef.current = JSON.stringify(snap);
+          } catch {}
+        } catch {
+          saved = false;
+        }
+      }
+      setEditMsg(saved
+        ? (kind === 'avatar' ? 'Profile photo updated.' : 'Cover photo updated.')
+        : 'Photo uploaded, but could not be saved yet. Tap Save changes to try again.');
+      if (!saved) setEditErr('Photo uploaded, but could not be saved yet. Tap Save changes to try again.');
     } catch (err) {
       setEditErr(err?.message || 'We could not upload your photo. Please try again.');
     } finally { setEditBusy(''); }

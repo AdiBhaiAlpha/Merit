@@ -3203,6 +3203,16 @@ html[data-theme="dark"] .conv-row.is-selected { background: #263b53; }
   .app-shell:not(:has(> .side-nav)) { display: block; }
 }
 
+/* Account Center uses the same tab/metric language as Profile + Dashboard. */
+.account-head-actions { flex: none; margin-left: auto; }
+.account-head .page-title { font-size: 20px; line-height: 1.25; overflow-wrap: anywhere; }
+@media (max-width: 560px) { .account-head-actions { margin-left: 0; width: 100%; } }
+.account-tabs { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--line); margin-bottom: 16px; scrollbar-width: none; }
+.account-tabs::-webkit-scrollbar { display: none; }
+.account-tabs .profile-tab { flex: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.account-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 640px) { .account-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 /* ---------- Unified messaging workspace (one surface, two internal panels) ---------- */
 .app-shell > main.messages-shell {
   background: #fff !important; border: 1px solid #e4e6eb !important; border-radius: 14px !important;

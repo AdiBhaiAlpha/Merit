@@ -8,6 +8,7 @@ import {
 import Avatar from './Avatar';
 import { isAnonymousSession, useFollowing, usePinnedUsers, useSession } from '@/lib/client';
 import { getUsers } from '@/lib/db';
+import { isLeftRailVisible } from '@/lib/navigationPolicy';
 
 const FOOTER_LINKS = [
   { href: '/legal/privacy', label: 'Privacy' },
@@ -35,7 +36,10 @@ export default function Sidebar() {
   const [allUsers, setAllUsers] = useState([]);
   const profileHref = session?.username ? `/profile/${session.username}` : '/profile';
 
+  const railVisible = isLeftRailVisible(pathname);
+
   useEffect(() => {
+    if (!railVisible) return;
     getUsers().then((remote) => {
       const byName = new Map();
       (remote || []).forEach((u) => { if (u?.username) byName.set(u.username.toLowerCase(), u); });
@@ -45,6 +49,10 @@ export default function Sidebar() {
 
   const shortcuts = allUsers.filter((u) => pinnedUsers.includes(u.username)).slice(0, 5);
   const visibleItems = navExpanded ? ITEMS : ITEMS.slice(0, 3);
+
+  // Context-aware rail: hidden on focused/immersive/auth/legal routes.
+  // The surrounding .app-shell collapses its rail column via CSS :has().
+  if (!railVisible) return null;
 
   return (
     <aside className="side-nav" aria-label="Side navigation">

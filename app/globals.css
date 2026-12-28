@@ -3176,3 +3176,29 @@ html[data-theme="dark"] .conv-row.is-selected { background: #263b53; }
   .messages-shell-single.chat-screen-fixed { height: 100dvh; min-height: 0; max-height: 100dvh; }
   .chat-pane { --chat-ime-inset: 0px; }
 }
+
+/* ---------- Left Rail visibility: collapse the rail grid column ---------- */
+.app-shell.messages-app-shell {
+  grid-template-columns: minmax(200px, 230px) minmax(0, 1fr);
+  width: min(100%, 1500px); max-width: none; margin: 12px auto; padding: 0 16px;
+}
+.app-shell.messages-app-shell .messages-shell { margin: 0; width: 100%; max-width: none; }
+@media (min-width: 1051px) {
+  .app-shell:not(:has(> .side-nav)) { grid-template-columns: minmax(0, 650px) 260px; justify-content: center; }
+}
+@media (max-width: 1050px) {
+  .app-shell:not(:has(> .side-nav)) { grid-template-columns: minmax(0, 650px); justify-content: center; }
+  .app-shell.messages-app-shell { grid-template-columns: 76px minmax(0, 1fr); }
+}
+@media (min-width: 1200px) {
+  .app-shell.messages-app-shell { grid-template-columns: minmax(210px, 240px) minmax(0, 1fr); }
+  .app-shell:not(:has(> .side-nav)) { grid-template-columns: minmax(0, 1fr) minmax(250px, 308px); }
+  .app-shell:not(:has(> .side-nav)) > main { width: min(100%, clamp(460px, 58%, 620px)); }
+}
+@media (max-width: 900px) {
+  .app-shell.messages-app-shell { display: block; padding: 0 10px; margin: 12px auto; }
+  .app-shell.messages-app-shell > .side-nav { display: none; }
+}
+@media (max-width: 680px) {
+  .app-shell:not(:has(> .side-nav)) { display: block; }
+}

@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { MessageCircle, Plus, Search, SearchX, UsersRound } from 'lucide-react';
 import Avatar from '@/components/Avatar';
 import Reveal from '@/components/Reveal';
+import Sidebar from '@/components/Sidebar';
 import ChatPane from '@/components/ChatPane';
 import { getConversations, getPresence, getUsers } from '@/lib/db';
 import { getCachedConversations, putCachedConversations } from '@/lib/offline/db';
@@ -15,6 +16,10 @@ export default function MessagesPage() {
   const [convs, setConvs] = useState(null);
   const [people, setPeople] = useState([]);
   const [selected, setSelected] = useState(null);
+  useEffect(() => {
+    const chatParam = new URLSearchParams(window.location.search).get('chat');
+    if (chatParam) setSelected(chatParam);
+  }, []);
   const [filter, setFilter] = useState(() => {
     try { return sessionStorage.getItem('merit-messages-filter') || ''; } catch { return ''; }
   });
@@ -105,6 +110,8 @@ export default function MessagesPage() {
   const visiblePeople = people.filter((u) => !convs?.some((c) => c.withUsername === u.username));
 
   return (
+    <div className="app-shell messages-app-shell">
+      <Sidebar />
     <main className="messages-shell">
       {/* Conversation list */}
       <section className="messages-list glass-card" aria-label="Conversation list">
@@ -203,5 +210,6 @@ export default function MessagesPage() {
         )}
       </section>
     </main>
+    </div>
   );
 }

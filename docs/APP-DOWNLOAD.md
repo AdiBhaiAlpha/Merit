@@ -21,7 +21,7 @@ release asset. Local APK files under `public/downloads/` are ignored by Git and 
    so the Android package never contains a copy of itself or an older APK.
 3. Build with `cd android && ./gradlew :app:assembleRelease`, using the permanent,
    ignored release signing properties and keystore. Never commit either signing secret.
-4. Upload the signed artifact as `Merit-Android.apk` to GitHub Release `v1.0.8` (or the
+4. Upload the signed artifact as `Merit-Android.apk` to GitHub Release `v1.0.9` (or the
    next version tag) in `AdiBhaiAlpha/Merit`.
 5. Update the release tag/version and asset URL in `app/get-app/page.jsx` and
    `next.config.mjs` whenever publishing a new version.

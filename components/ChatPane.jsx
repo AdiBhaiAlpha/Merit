@@ -27,16 +27,16 @@ function SeenIndicator({ status, at, otherName, otherAvatar }) {
   if (!status) return null;
   const label = status === 'seen' ? 'Seen' : status === 'delivered' ? 'Delivered' : 'Sent';
   return (
-    <div className="seen-row" aria-label={`Status: ${label}`}>
+    <div className="seen-row" aria-label={`Status: ${label}`} title={`${label}${at ? ` · ${new Date(at).toLocaleString('en-US')}` : ''}`}>
       {status === 'seen' ? (
         <>
-          <span className="relative inline-block"><Avatar name={otherName} src={otherAvatar} size={16} ring={false} /><span className="seen-check"><CheckCheck size={12} strokeWidth={3} /></span></span>
-          <span className="seen-word">{label} · {timeAgo(at)}</span>
+          <span className="relative inline-block"><Avatar name={otherName} src={otherAvatar} size={16} ring={false} /><span className="seen-check"><CheckCheck size={11} strokeWidth={3} /></span></span>
+          <span className="seen-word">Seen · {timeAgo(at)}</span>
         </>
       ) : status === 'delivered' ? (
-        <><CheckCheck size={15} className="text-[#9aa5ad]" /><span>{label} · {timeAgo(at)}</span></>
+        <><CheckCheck size={14} className="text-[#9aa5ad]" /><span>Delivered · {timeAgo(at)}</span></>
       ) : (
-        <><Check size={15} className="text-[#9aa5ad]" /><span>{label} · {timeAgo(at)}</span></>
+        <><Check size={14} className="text-[#9aa5ad]" /><span>Sent · {timeAgo(at)}</span></>
       )}
     </div>
   );
@@ -683,7 +683,7 @@ export default function ChatPane({ otherUsername, showBack = false }) {
             <b className="block truncate text-[15px] text-[var(--ink)] hover:text-[var(--g700)]">{other.name}</b>
             <small className="block truncate text-[12px] text-[var(--ink3)]">
               {typingOther ? <span className="font-bold text-[var(--g700)]">{other.name.split(' ')[0]} is typing…</span>
-                : onlineNow ? <span className="font-bold text-[#31a24c]">Active now</span>
+                : onlineNow ? <span>Active now</span>
                 : presence?.lastSeen ? <>Last active {timeAgo(presence.lastSeen)} · @{other.username}</>
                 : <>@{other.username}</>}
             </small>
@@ -719,12 +719,23 @@ export default function ChatPane({ otherUsername, showBack = false }) {
               const i = displayMsgs.length - visibleMsgs.length + vi;
               const showDate = i === 0 || !sameDay(displayMsgs[i - 1].createdAt || 0, m.createdAt || 0);
               const grouped = i > 0 && displayMsgs[i - 1].mine === m.mine && !showDate;
+              const next = displayMsgs[i + 1];
+              const isLastOfGroup = !next || next.mine !== m.mine || !sameDay(next.createdAt || 0, m.createdAt || 0);
+              const groupClass = !grouped && !isLastOfGroup ? 'g-first' : grouped && !isLastOfGroup ? 'g-mid' : grouped && isLastOfGroup ? 'g-last' : '';
               const reactions = Object.entries(m.reactions || {}).filter(([, v]) => v);
               const menuOpen = menuForId === String(m.id);
               return (
                 <div key={m.id || i} className={`chat-msg-wrap ${m.mine ? 'mine' : 'theirs'}`}>
-                  {showDate && <div className="chat-date-chip">{new Date(m.createdAt || Date.now()).toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' })}</div>}
-                  <div className={`chat-msg ${m.mine ? 'mine' : 'theirs'} ${grouped ? 'grouped' : ''}`} title={m.createdAt ? new Date(m.createdAt).toLocaleString('en-US') : ''}>
+                  {showDate && (
+                    <div className="chat-date-chip">
+                      {sameDay(m.createdAt || 0, Date.now())
+                        ? 'Today'
+                        : sameDay(m.createdAt || 0, Date.now() - 86400000)
+                          ? 'Yesterday'
+                          : new Date(m.createdAt || Date.now()).toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'long' })}
+                    </div>
+                  )}
+                  <div className={`chat-msg ${m.mine ? 'mine' : 'theirs'} ${grouped ? 'grouped' : ''} ${groupClass}`} title={m.createdAt ? new Date(m.createdAt).toLocaleString('en-US') : ''}>
                     {m.replyTo && <div className="chat-reply-quote"><small>{m.replyTo.from === me ? 'You' : other.name}</small><span>{messagePreview(m.replyTo) || m.replyTo.text}</span></div>}
                     {editingId === String(m.id) ? (
                       <span className="chat-edit-box">
@@ -742,6 +753,9 @@ export default function ChatPane({ otherUsername, showBack = false }) {
                   {reactions.length > 0 && (
                     <span className="chat-reactions">{[...new Set(reactions.map(([, v]) => v))].join('')} {reactions.length}</span>
                   )}
+                  {isLastOfGroup && m.createdAt ? (
+                    <span className="chat-time">{new Date(m.createdAt).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}</span>
+                  ) : null}
                   <button
                     type="button"
                     className="chat-msg-menu-btn"

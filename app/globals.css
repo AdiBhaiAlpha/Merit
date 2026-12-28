@@ -3202,3 +3202,49 @@ html[data-theme="dark"] .conv-row.is-selected { background: #263b53; }
 @media (max-width: 680px) {
   .app-shell:not(:has(> .side-nav)) { display: block; }
 }
+
+/* ---------- Unified messaging workspace (one surface, two internal panels) ---------- */
+.app-shell > main.messages-shell {
+  background: #fff !important; border: 1px solid #e4e6eb !important; border-radius: 14px !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,.08) !important; overflow: hidden;
+}
+.app-shell > main.messages-shell > .glass-card {
+  margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important;
+  box-shadow: none !important; background: transparent !important;
+  -webkit-backdrop-filter: none; backdrop-filter: none; align-self: stretch; height: 100%;
+}
+.messages-shell > .messages-list { border-right: 1px solid #e4e6eb; }
+.messages-shell > .messages-right { min-width: 0; }
+.messages-shell .conv-row { border-radius: 10px; }
+.messages-shell .conv-row:hover { transform: none; background: #f0f2f5; }
+.messages-shell .conv-row.is-selected { background: #e7f3ff; }
+.messages-shell .unread-badge { min-width: 19px; height: 19px; font-size: 10.5px; border-width: 1.5px; box-shadow: none; animation: none; }
+.messages-shell .chat-head { min-height: 64px; padding: 8px 14px; background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.messages-shell .chat-input-row { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.messages-shell .online-dot { width: 10px; height: 10px; right: 0; bottom: 0; border-width: 2px; }
+.chat-date-chip {
+  background: transparent; padding: 0; margin: 16px auto 10px; border-radius: 0;
+  color: #65676b; font-size: 11px; font-weight: 600; letter-spacing: .01em;
+}
+.chat-time { margin-top: 2px; padding: 0 2px; color: #9aa5ad; font-size: 10px; line-height: 1.3; }
+.chat-msg-wrap.mine .chat-msg.g-first { border-bottom-right-radius: 6px; }
+.chat-msg-wrap.mine .chat-msg.g-mid { border-top-right-radius: 6px; border-bottom-right-radius: 6px; }
+.chat-msg-wrap.mine .chat-msg.g-last { border-top-right-radius: 6px; }
+.chat-msg-wrap.theirs .chat-msg.g-first { border-bottom-left-radius: 6px; }
+.chat-msg-wrap.theirs .chat-msg.g-mid { border-top-left-radius: 6px; border-bottom-left-radius: 6px; }
+.chat-msg-wrap.theirs .chat-msg.g-last { border-top-left-radius: 6px; }
+.seen-row { font-size: 11px; font-weight: 500; color: #9aa5ad; margin-top: 2px; }
+.seen-word { color: #0866ff; font-weight: 600; }
+html[data-theme="dark"] .app-shell > main.messages-shell { background: #242526 !important; border-color: #3e4042 !important; }
+html[data-theme="dark"] .messages-shell > .messages-list { border-right-color: #3e4042; }
+html[data-theme="dark"] .messages-shell .chat-head,
+html[data-theme="dark"] .messages-shell .chat-input-row { background: #242526; }
+html[data-theme="dark"] .messages-shell .conv-row.is-selected { background: #263b53; }
+html[data-theme="dark"] .chat-date-chip { color: #b0b3b8; }
+html[data-theme="dark"] .chat-time { color: #8a8d91; }
+/* Mobile full-screen chat stays edge-to-edge (no workspace card outline). */
+.app-shell > main.messages-shell.chat-screen-fixed { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+@media (max-width: 900px) {
+  .app-shell > main.messages-shell { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+  .messages-shell > .messages-list { border-right: 0; }
+}

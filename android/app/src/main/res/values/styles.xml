@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Merit" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/deshbook_green</item>
+        <item name="colorPrimaryDark">@color/deshbook_green_dark</item>
+        <item name="colorAccent">@color/deshbook_yellow</item>
+        <item name="android:windowBackground">@color/deshbook_bg</item>
+        <item name="android:statusBarColor">@color/deshbook_green_dark</item>
+    </style>
+</resources>

@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Disallow: /account
+Disallow: /dashboard
+Disallow: /messages
+Disallow: /notifications
+Disallow: /settings
+Disallow: /logs
+Disallow: /login
+Disallow: /register
+Disallow: /api/
+
+Sitemap: https://merit.asf.run/sitemap.xml

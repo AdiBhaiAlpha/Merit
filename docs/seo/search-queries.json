@@ -1,0 +1,847 @@
+{
+  "generatedAt": "2026-12-28",
+  "note": "Natural-language English and Bengali search queries mapped to real Merit routes.",
+  "count": 120,
+  "queries": [
+    {
+      "query": "what is Merit social network",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "is Merit free to use",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "official website of Merit social app",
+      "language": "en",
+      "intent": "Navigational",
+      "target_page": "/",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "open Merit newsfeed merit.asf.run",
+      "language": "en",
+      "intent": "Navigational",
+      "target_page": "/",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "how to create an account on Merit",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/register",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "how to log in to Merit with Gmail",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/login",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "can I sign up on Merit with a Bangladesh phone number",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/register",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "can one Gmail account have multiple Merit profiles",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/register",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "how to switch accounts on Merit",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "where to download the official Merit Android APK",
+      "language": "en",
+      "intent": "Transactional",
+      "target_page": "/get-app",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "মেরিট কী ধরনের ওয়েবসাইট",
+      "language": "bn",
+      "intent": "Informational",
+      "target_page": "/",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "মেরিটে কীভাবে নতুন অ্যাকাউন্ট খুলব",
+      "language": "bn",
+      "intent": "Informational",
+      "target_page": "/register",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "মেরিট অ্যাপ কীভাবে ডাউনলোড করব",
+      "language": "bn",
+      "intent": "Transactional",
+      "target_page": "/get-app",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "মেরিট লগইন পেজ কোথায়",
+      "language": "bn",
+      "intent": "Navigational",
+      "target_page": "/login",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "ফোন নাম্বার দিয়ে মেরিটে সাইন আপ করা যায় কি",
+      "language": "bn",
+      "intent": "Informational",
+      "target_page": "/register",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "মেরিট কি ফ্রি সোশ্যাল মিডিয়া",
+      "language": "bn",
+      "intent": "Informational",
+      "target_page": "/",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "does Merit work on Android 5 phones",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/get-app",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "how big is the Merit Android APK file",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/get-app",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "how to install Merit APK without Play Store warning issues",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/get-app",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "how to install Merit on iPhone using Safari",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/get-app",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "how to add Merit to iPad home screen",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/get-app",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "can I install Merit on Windows 11 Chrome or Edge",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/get-app",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "how to install Merit PWA on Linux Chromium",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/get-app",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "does Merit work offline for cached messages and posts",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/get-app",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "how to clear cached reels and posts storage in Merit",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/legal/cookies",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "অ্যান্ড্রয়েড ৫ ফোনে মেরিট চলবে কি",
+      "language": "bn",
+      "intent": "Informational",
+      "target_page": "/get-app",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "আইফোনে মেরিট অ্যাপ কীভাবে ইনস্টল করব",
+      "language": "bn",
+      "intent": "Informational",
+      "target_page": "/get-app",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "ইন্টারনেট ছাড়া মেরিটে পুরোনো পোস্ট পড়া যায় কি",
+      "language": "bn",
+      "intent": "Informational",
+      "target_page": "/get-app",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "কম্পিউটারে মেরিট ওয়েব অ্যাপ ইনস্টল করার নিয়ম",
+      "language": "bn",
+      "intent": "Informational",
+      "target_page": "/get-app",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "মেরিট APK ফাইল সাইজ কত",
+      "language": "bn",
+      "intent": "Informational",
+      "target_page": "/get-app",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "social app where I can customize my feed ranking",
+      "language": "en",
+      "intent": "Commercial",
+      "target_page": "/",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "how to switch between balanced fresh and friends feed on Merit",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "how to hide suggested posts in Merit newsfeed",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "how to see only posts from people I follow",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "how to mute an author without deleting them",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/legal/privacy",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "how to reset learned interest topics in Merit feed",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/legal/privacy",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "where to find trending photo posts on Merit",
+      "language": "en",
+      "intent": "Navigational",
+      "target_page": "/explore",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "how to change number format to Bengali digits on Merit",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "how to turn on dark mode on Merit",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "মেরিটে শুধু ফলো করা মানুষের পোস্ট কীভাবে দেখব",
+      "language": "bn",
+      "intent": "Informational",
+      "target_page": "/",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "মেরিটে ডার্ক মোড চালু করার নিয়ম",
+      "language": "bn",
+      "intent": "Informational",
+      "target_page": "/",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "ফিডে নতুন পোস্ট বেশি দেখতে চাইলে কী করব",
+      "language": "bn",
+      "intent": "Informational",
+      "target_page": "/",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "ট্রেন্ডিং ছবির পোস্ট কোথায় পাওয়া যায় মেরিটে",
+      "language": "bn",
+      "intent": "Navigational",
+      "target_page": "/explore",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "বাংলা সংখ্যা চালু করা যায় কি মেরিটে",
+      "language": "bn",
+      "intent": "Informational",
+      "target_page": "/",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "how many photos can I upload in one Merit post",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "social site that displays portrait and landscape photos without cropping",
+      "language": "en",
+      "intent": "Commercial",
+      "target_page": "/explore",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "how to change post audience to friends or only me",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/legal/privacy",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "how to share a post to my timeline with a caption",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "how to bookmark and find saved posts on Merit",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "how to pin a post to the top of my Merit profile",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "what reactions are available on Merit posts",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "how to mention someone in a Merit comment",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "একটি পোস্টে সর্বোচ্চ কয়টি ছবি আপলোড করা যায়",
+      "language": "bn",
+      "intent": "Informational",
+      "target_page": "/",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "শুধু বন্ধুদের জন্য পোস্ট করার নিয়ম",
+      "language": "bn",
+      "intent": "Informational",
+      "target_page": "/legal/privacy",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "মেরিটে সেভ করা পোস্ট কোথায় থাকে",
+      "language": "bn",
+      "intent": "Informational",
+      "target_page": "/",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "লম্বা ছবি ক্রপ না করে দেখায় এমন সোশ্যাল সাইট",
+      "language": "bn",
+      "intent": "Commercial",
+      "target_page": "/explore",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "how to upload a short MP4 reel on Merit",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/reels",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "maximum duration limit for Merit Reels",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/reels",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "are private Merit Reels visible to search engines",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/legal/privacy",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "where to watch vertical short videos on Merit",
+      "language": "en",
+      "intent": "Navigational",
+      "target_page": "/reels",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "how to mute or save a Reel on Merit",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/reels",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "does Merit compress videos before uploading Reels",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/reels",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "can I watch previously viewed Reels offline on Merit",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/reels",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "short video app alternative for Bangladesh creators",
+      "language": "en",
+      "intent": "Commercial",
+      "target_page": "/reels",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "মেরিটে রিলস আপলোড করার ভিডিও সাইজ ও সময়সীমা কত",
+      "language": "bn",
+      "intent": "Informational",
+      "target_page": "/reels",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "প্রাইভেট রিলস কি অন্য কেউ দেখতে পারবে",
+      "language": "bn",
+      "intent": "Informational",
+      "target_page": "/legal/privacy",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "মেরিটে ভার্টিকাল শর্ট ভিডিও দেখার লিংক",
+      "language": "bn",
+      "intent": "Navigational",
+      "target_page": "/reels",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "মেরিটে রিলস আপলোডের আগে ভিডিও কমপ্রেস হয় কি",
+      "language": "bn",
+      "intent": "Informational",
+      "target_page": "/reels",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "buy and sell used phones in Bangladesh online",
+      "language": "en",
+      "intent": "Transactional",
+      "target_page": "/marketplace",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "list a second hand laptop for sale in BDT",
+      "language": "en",
+      "intent": "Transactional",
+      "target_page": "/marketplace",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "how to filter Merit Marketplace by minimum and maximum price",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/marketplace",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "how to sort local listings from lowest to highest price",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/marketplace",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "how to save Marketplace listings to check later",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/marketplace",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "how to message a seller on Merit Marketplace",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/marketplace",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "how to mark an item as sold on Merit Marketplace",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/marketplace",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "categories available on Merit Marketplace",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/marketplace",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "used bike and vehicle listings near Mymensingh or Dhaka",
+      "language": "en",
+      "intent": "Transactional",
+      "target_page": "/marketplace",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "second hand books and electronics marketplace web app",
+      "language": "en",
+      "intent": "Commercial",
+      "target_page": "/marketplace",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "বাংলাদেশে পুরাতন মোবাইল কেনাবেচার ওয়েবসাইট",
+      "language": "bn",
+      "intent": "Transactional",
+      "target_page": "/marketplace",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "মেরিট মার্কেটপ্লেসে কীভাবে পণ্য বিক্রি করব",
+      "language": "bn",
+      "intent": "Informational",
+      "target_page": "/marketplace",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "কম দাম থেকে বেশি দাম অনুযায়ী লিস্টিং ফিল্টার করব কীভাবে",
+      "language": "bn",
+      "intent": "Informational",
+      "target_page": "/marketplace",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "বিক্রেতাকে সরাসরি মেসেজ করার নিয়ম মেরিট মার্কেটপ্লেসে",
+      "language": "bn",
+      "intent": "Informational",
+      "target_page": "/marketplace",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "পণ্য বিক্রি হয়ে গেলে Sold মার্ক করব কীভাবে",
+      "language": "bn",
+      "intent": "Informational",
+      "target_page": "/marketplace",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "বাংলাদেশে লোকাল ফ্যাশন ও কম্পিউটার কেনাবেচা",
+      "language": "bn",
+      "intent": "Commercial",
+      "target_page": "/marketplace",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "how does Merit anonymous mode protect my identity",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/legal/more",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "what happens to anonymous posts after I turn anonymous mode off",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/legal/privacy",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "how to export my account data as JSON from Merit",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/legal/more",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "does Merit sell personal user data to advertisers",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/legal/advertising",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "does Merit use third party ad tracking cookies",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/legal/cookies",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "how to control who can send me friend requests on Merit",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/legal/privacy",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "how to restrict who can message me on Merit",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/legal/privacy",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "how to hide online active status on Merit",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/legal/privacy",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "minimum age requirement to join Merit",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/legal/terms",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "how to permanently delete a Merit account",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/legal/privacy",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "মেরিট কি ব্যবহারকারীর ডেটা বিক্রি করে",
+      "language": "bn",
+      "intent": "Informational",
+      "target_page": "/legal/advertising",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "অ্যানোনিমাস মোড বন্ধ করলে আগের পোস্টে নাম দেখা যাবে কি",
+      "language": "bn",
+      "intent": "Informational",
+      "target_page": "/legal/privacy",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "মেরিট থেকে নিজের সব ডেটা ডাউনলোড করব কীভাবে",
+      "language": "bn",
+      "intent": "Informational",
+      "target_page": "/legal/more",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "অনলাইন স্ট্যাটাস লুকানোর উপায় মেরিটে",
+      "language": "bn",
+      "intent": "Informational",
+      "target_page": "/legal/privacy",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "Merit vs Facebook privacy and simplicity",
+      "language": "en",
+      "intent": "Commercial",
+      "target_page": "/",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "alternative social network with no cross-site tracking",
+      "language": "en",
+      "intent": "Commercial",
+      "target_page": "/legal/cookies",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "simple social app with feed marketplace and reels in one place",
+      "language": "en",
+      "intent": "Commercial",
+      "target_page": "/",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "social media app for Bengali and English speakers",
+      "language": "en",
+      "intent": "Commercial",
+      "target_page": "/",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "why am I not receiving Merit verification email on Gmail",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/login",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "how to resend Gmail verification link on Merit",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/login",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "why is my Merit Android notification delayed",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/get-app",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "can I stop seeing a post topic in Merit",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "ফেসবুকের সহজ বিকল্প ওয়েবসাইট কোনটি",
+      "language": "bn",
+      "intent": "Commercial",
+      "target_page": "/",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "বিজ্ঞাপন ট্র্যাকিং ছাড়া সোশ্যাল নেটওয়ার্কিং সাইট",
+      "language": "bn",
+      "intent": "Commercial",
+      "target_page": "/legal/cookies",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "একই অ্যাপে ফিড রিলস ও মার্কেটপ্লেস কোথায় পাব",
+      "language": "bn",
+      "intent": "Commercial",
+      "target_page": "/",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "জিমেইল ভেরিফিকেশন ইমেইল না পেলে কী করব",
+      "language": "bn",
+      "intent": "Informational",
+      "target_page": "/login",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "how to see if someone read my message on Merit",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "does Merit show typing indicators in chat",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "how to disable message alerts or reaction notifications on Merit",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/legal/privacy",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "how to find mutual friends on Merit",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "difference between following and friends on Merit",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "how to pin favorite profiles to shortcuts on Merit",
+      "language": "en",
+      "intent": "Informational",
+      "target_page": "/",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "মেরিটে মেসেজ সিন হয়েছে কি না কীভাবে বুঝব",
+      "language": "bn",
+      "intent": "Informational",
+      "target_page": "/",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "ফলো আর ফ্রেন্ড রিকোয়েস্টের মধ্যে পার্থক্য কী",
+      "language": "bn",
+      "intent": "Informational",
+      "target_page": "/",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "পছন্দের প্রোফাইল শর্টকাটে পিন করার নিয়ম",
+      "language": "bn",
+      "intent": "Informational",
+      "target_page": "/",
+      "confidence": "estimated_qualitative"
+    },
+    {
+      "query": "মেরিটে নোটিফিকেশন বন্ধ করব কীভাবে",
+      "language": "bn",
+      "intent": "Informational",
+      "target_page": "/legal/privacy",
+      "confidence": "estimated_qualitative"
+    }
+  ]
+}

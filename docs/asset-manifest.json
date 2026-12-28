@@ -1,0 +1,116 @@
+{
+  "assets": [
+    {
+      "path": "public/favicon.ico",
+      "dimensions": "16x16, 32x32, 48x48",
+      "format": "ICO",
+      "purpose": "Legacy & desktop browser favicon",
+      "source": "public/merit-logo-rounded-88px.png"
+    },
+    {
+      "path": "public/favicon.svg",
+      "dimensions": "any",
+      "format": "SVG",
+      "purpose": "Vector browser favicon",
+      "source": "public/merit-logo-rounded-88px.png"
+    },
+    {
+      "path": "public/favicon-16x16.png",
+      "dimensions": "16x16",
+      "format": "PNG",
+      "purpose": "Small browser tab favicon",
+      "source": "public/merit-logo-rounded-88px.png"
+    },
+    {
+      "path": "public/favicon-32x32.png",
+      "dimensions": "32x32",
+      "format": "PNG",
+      "purpose": "Standard browser tab favicon",
+      "source": "public/merit-logo-rounded-88px.png"
+    },
+    {
+      "path": "public/favicon-48x48.png",
+      "dimensions": "48x48",
+      "format": "PNG",
+      "purpose": "Google Search favicon minimum",
+      "source": "public/merit-logo-rounded-88px.png"
+    },
+    {
+      "path": "public/favicon-96x96.png",
+      "dimensions": "96x96",
+      "format": "PNG",
+      "purpose": "High-DPI browser favicon",
+      "source": "public/merit-logo-rounded-88px.png"
+    },
+    {
+      "path": "public/apple-touch-icon.png",
+      "dimensions": "180x180",
+      "format": "PNG",
+      "purpose": "iOS home screen icon",
+      "source": "public/merit-logo-rounded-88px.png"
+    },
+    {
+      "path": "public/icons/icon-192x192.png",
+      "dimensions": "192x192",
+      "format": "PNG",
+      "purpose": "PWA manifest icon",
+      "source": "public/merit-logo-rounded-88px.png"
+    },
+    {
+      "path": "public/icons/icon-512x512.png",
+      "dimensions": "512x512",
+      "format": "PNG",
+      "purpose": "PWA splash & Open Graph fallback",
+      "source": "public/merit-logo-rounded-88px.png"
+    },
+    {
+      "path": "public/icons/icon-192x192-maskable.png",
+      "dimensions": "192x192",
+      "format": "PNG",
+      "purpose": "PWA maskable icon (safe zone)",
+      "source": "public/merit-logo-rounded-88px.png"
+    },
+    {
+      "path": "public/icons/icon-512x512-maskable.png",
+      "dimensions": "512x512",
+      "format": "PNG",
+      "purpose": "PWA maskable icon (safe zone)",
+      "source": "public/merit-logo-rounded-88px.png"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+      "dimensions": "48x48",
+      "format": "PNG",
+      "purpose": "Android mdpi launcher",
+      "source": "public/merit-logo-rounded-88px.png"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+      "dimensions": "72x72",
+      "format": "PNG",
+      "purpose": "Android hdpi launcher",
+      "source": "public/merit-logo-rounded-88px.png"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+      "dimensions": "96x96",
+      "format": "PNG",
+      "purpose": "Android xhdpi launcher",
+      "source": "public/merit-logo-rounded-88px.png"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+      "dimensions": "144x144",
+      "format": "PNG",
+      "purpose": "Android xxhdpi launcher",
+      "source": "public/merit-logo-rounded-88px.png"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "dimensions": "192x192",
+      "format": "PNG",
+      "purpose": "Android xxxhdpi launcher",
+      "source": "public/merit-logo-rounded-88px.png"
+    }
+  ]
+}

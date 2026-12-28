@@ -1,0 +1,12 @@
+# Generated build output and Android release artifacts are not Vercel source inputs.
+.next
+out
+android
+node_modules
+.vercel
+
+# Never upload secrets, local prompts, or APK release binaries to Vercel.
+read/
+.env*
+public/downloads/*.apk
+releases/*.apk

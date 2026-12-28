@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Flegal\u002F[doc]","\u002Fmarketplace\u002F[id]","\u002Fmessages\u002F[id]","\u002Fpost\u002F[id]","\u002Fprofile\u002F[username]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()

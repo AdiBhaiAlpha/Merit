@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="deshbook_green">#087C4C</color>
+    <color name="deshbook_green_dark">#06603A</color>
+    <color name="deshbook_bg">#F2F8F4</color>
+    <color name="deshbook_dark_bg">#0D1411</color>
+    <color name="deshbook_yellow">#FFD500</color>
+</resources>

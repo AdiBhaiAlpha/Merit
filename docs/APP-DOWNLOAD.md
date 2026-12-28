@@ -1,0 +1,52 @@
+# Deshbook, Device-aware App Download Blueprint
+
+Settings → "অ্যাপ ডাউনলোড করুন" এবং Feed popup-এর Download বাটন দুটোই
+`/get-app` পেজে যায়। ওই পেজ visitor-এর ডিভাইস শনাক্ত করে সঠিক প্যাকেজ দেয়
+(`app/get-app/page.jsx` → `detectPlatform()`):
+
+| Device | Download flow | Artifact location |
+|---|---|---|
+| Android phone/tablet | Direct APK download | GitHub Release asset (`Merit-Android.apk`) |
+| iPhone / iPad | PWA, Safari → Share → Add to Home Screen | Merit website |
+| Windows / Linux / macOS | Browser PWA install | Merit website |
+
+The APK is a GitHub Release binary, not a repository `raw.githubusercontent.com` file.
+Vercel serves the website only; `/download/merit-android.apk` redirects to the public
+release asset. Local APK files under `public/downloads/` are ignored by Git and Vercel.
+
+## APK build and release
+
+1. Export the website with `node scripts/export-static.mjs` → `out/`.
+2. Copy `out/` to `android/app/src/main/assets/public/`; the export script strips APKs
+   so the Android package never contains a copy of itself or an older APK.
+3. Build with `cd android && ./gradlew :app:assembleRelease`, using the permanent,
+   ignored release signing properties and keystore. Never commit either signing secret.
+4. Upload the signed artifact as `Merit-Android.apk` to GitHub Release `v1.0.0` (or the
+   next version tag) in `AdiBhaiAlpha/Merit`.
+5. Update the release tag/version and asset URL in `app/get-app/page.jsx` and
+   `next.config.mjs` whenever publishing a new version.
+
+Keep Vercel deployment artifacts below Vercel's per-file limit; do not put APK binaries
+in the Vercel deployment. R2 video credentials must be provided via server-only
+environment variables (see `.env.example`), never committed in source.
+
+## APK-এর ভেতরে যা আছে
+
+- পুরো Deshbook web app (HTML/CSS/JS) `assets/public/`-এ, remote URL নয়,
+  অফলাইনেও খোলে; data live-sync হয় Firebase RTDB থেকে।
+- Native: `SyncService` (foreground service, ~18s polling) RTDB থেকে reactions,
+  comments, replies, shares, mentions, নতুন পোস্ট ও inbox message দেখে
+  Facebook Lite/Messenger-স্টাইলের native notification দেয়।
+- Permissions: `POST_NOTIFICATIONS`, `FOREGROUND_SERVICE(_DATA_SYNC)`,
+  `RECEIVE_BOOT_COMPLETED`, `WAKE_LOCK`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`,
+  INTERNET, camera/media (upload-এর জন্য)।
+- FCM push: `android/firebase-push/DeshbookMessagingService.java` প্রস্তুত আছে ,
+  Firebase Console থেকে `google-services.json` যোগ করলেই instant push চালু হয়
+  (ততক্ষণ SyncService polling দিয়ে একই notification দেয়)।
+
+## Desktop/iOS প্যাকেজের অবস্থা
+
+iOS-এ sideload IPA Apple-এর signing ছাড়া সম্ভব নয়, তাই PWA পথটাই সঠিক।
+Windows `.exe` / Linux `.deb` / macOS `.dmg` বানাতে Tauri/Electron build লাগে ,
+`/get-app`-এর routing কাঠামো প্রস্তুত; ফাইলগুলো `public/downloads/`-এ রাখলেই
+ওই পেজের platform branch থেকে সরাসরি serve করা যাবে।

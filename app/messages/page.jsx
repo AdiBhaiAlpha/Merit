@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { MessageCircle, Search, SearchX, UsersRound } from 'lucide-react';
 import Avatar from '@/components/Avatar';
@@ -15,21 +15,42 @@ export default function MessagesPage() {
   const [convs, setConvs] = useState(null);
   const [people, setPeople] = useState([]);
   const [selected, setSelected] = useState(null);
-  const [filter, setFilter] = useState('');
+  const [filter, setFilter] = useState(() => {
+    try { return sessionStorage.getItem('merit-messages-filter') || ''; } catch { return ''; }
+  });
   const [presenceMap, setPresenceMap] = useState({});
+  const listScrollRef = useRef(null);
+  const restoredRef = useRef(false);
+  const convSigRef = useRef('');
+  const convsLoadedRef = useRef(false);
+
+  const scrollStorageKey = session?.username ? `merit-messages-scroll:${session.username}` : '';
 
   useEffect(() => {
     if (!session) return;
     let alive = true;
+    // Instant first render from the per-user IndexedDB cache, then refresh in
+    // the background. Returning from a conversation must not blank the list.
+    getCachedConversations(session.username).then((cached) => {
+      if (alive && cached.length && !convsLoadedRef.current) {
+        setConvs(cached);
+        convSigRef.current = JSON.stringify(cached.map((c) => [c.id, c.lastAt, c.unreadCount, c.lastMessage]));
+      }
+    }).catch(() => {});
     const loadConvs = async () => {
       try {
         const c = await getConversations(session.username);
         if (!alive) return;
-        setConvs(c);
-        putCachedConversations(session.username, c).catch(() => {});
-        // real online state per conversation partner (no fake dots)
-        const entries = await Promise.all(c.map(async (cv) => [cv.withUsername, isOnline(await getPresence(cv.withUsername).catch(() => null))]));
-        if (alive) setPresenceMap(Object.fromEntries(entries));
+        const sig = JSON.stringify(c.map((x) => [x.id, x.lastAt, x.unreadCount, x.lastMessage]));
+        if (sig !== convSigRef.current) {
+          convSigRef.current = sig;
+          setConvs(c);
+          putCachedConversations(session.username, c).catch(() => {});
+          // real online state per conversation partner (no fake dots)
+          const entries = await Promise.all(c.map(async (cv) => [cv.withUsername, isOnline(await getPresence(cv.withUsername).catch(() => null))]));
+          if (alive) setPresenceMap(Object.fromEntries(entries));
+        }
+        convsLoadedRef.current = true;
       } catch {
         if (alive && typeof navigator !== 'undefined' && !navigator.onLine) {
           getCachedConversations(session.username).then((cached) => { if (alive && cached.length) setConvs(cached); }).catch(() => {});
@@ -46,6 +67,23 @@ export default function MessagesPage() {
     }).catch(() => {});
     return () => { alive = false; clearInterval(iv); window.removeEventListener('deshbook-unread-changed', loadConvs); };
   }, [session]);
+
+  // Restore this user's list position when returning from a conversation.
+  useEffect(() => {
+    const el = listScrollRef.current;
+    if (!el || convs === null || restoredRef.current) return;
+    restoredRef.current = true;
+    try {
+      const saved = Number(sessionStorage.getItem(scrollStorageKey) || 0);
+      if (saved > 0) el.scrollTop = saved;
+    } catch {}
+  }, [convs, scrollStorageKey]);
+
+  const onListScroll = () => {
+    const el = listScrollRef.current;
+    if (!el || !scrollStorageKey) return;
+    try { sessionStorage.setItem(scrollStorageKey, String(el.scrollTop)); } catch {}
+  };
 
   const openChat = (username) => {
     // Mobile: full-page chat. Desktop: inline pane on the right.
@@ -73,11 +111,11 @@ export default function MessagesPage() {
           <h1 className="page-title !text-[22px]">Message</h1>
           <div className="conv-search mt-3">
             <Search size={16} className="shrink-0 text-[var(--ink3)]" />
-            <input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Search by name..." aria-label="Search conversations" />
+            <input value={filter} onChange={(e) => { setFilter(e.target.value); try { sessionStorage.setItem('merit-messages-filter', e.target.value); } catch {} }} placeholder="Search by name..." aria-label="Search conversations" />
           </div>
         </div>
 
-        <div className="messages-list-scroll">
+        <div className="messages-list-scroll" ref={listScrollRef} onScroll={onListScroll}>
           {convs === null ? (
             <div className="grid gap-2.5 p-3"><div className="skeleton" style={{ minHeight: 64 }} /><div className="skeleton" style={{ minHeight: 64 }} /></div>
           ) : visibleConvs.length === 0 ? (

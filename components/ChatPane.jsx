@@ -51,9 +51,16 @@ export default function ChatPane({ otherUsername, showBack = false }) {
 
   const scrollRef = useRef(null);
   const inputRef = useRef(null);
+  const paneRef = useRef(null);
   const lastTypeRef = useRef(0);
   const marksRef = useRef({ delivered: 0, read: 0 });
   const sigRef = useRef('');
+  const atBottomRef = useRef(true);
+  const prevMsgCountRef = useRef(0);
+  const olderAnchorRef = useRef(null);
+  const draftKey = `merit-chat-draft:${convId}`;
+  const [visibleCount, setVisibleCount] = useState(50);
+  const [pendingBelow, setPendingBelow] = useState(0);
 
   // Not logged in (proxy usually catches this first) -> login, then back here.
   useEffect(() => {
@@ -134,18 +141,102 @@ export default function ChatPane({ otherUsername, showBack = false }) {
     return () => { clearInterval(iv); setTyping(convId, me, 0); };
   }, [me, loadAll, convId]);
 
-  // Scroll to bottom on new messages (only if already near bottom, or own message)
+  // Restore a saved draft for this conversation (this device only).
   useEffect(() => {
+    try {
+      const saved = sessionStorage.getItem(`merit-chat-draft:${convId}`) || '';
+      if (saved) setDraft(saved);
+    } catch {}
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [convId]);
+
+  // Keyboard-aware resizing: the visual viewport shrinks when the IME opens.
+  // Apply only that shrinkage as bottom inset on the fixed chat root; the
+  // header stays put and the message viewport (flex:1) gets shorter.
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    if (!viewport) return undefined;
+    const applyInset = () => {
+      const keyboardHeight = Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop);
+      paneRef.current?.style.setProperty('--chat-ime-inset', `${Math.round(keyboardHeight)}px`);
+      if (atBottomRef.current && scrollRef.current) {
+        requestAnimationFrame(() => {
+          const el = scrollRef.current;
+          if (el) el.scrollTop = el.scrollHeight;
+        });
+      }
+    };
+    applyInset();
+    viewport.addEventListener('resize', applyInset);
+    viewport.addEventListener('scroll', applyInset);
+    return () => {
+      viewport.removeEventListener('resize', applyInset);
+      viewport.removeEventListener('scroll', applyInset);
+      paneRef.current?.style.setProperty('--chat-ime-inset', '0px');
+    };
+  }, []);
+
+  const persistDraft = (value) => {
+    try {
+      if (value.trim()) sessionStorage.setItem(draftKey, value);
+      else sessionStorage.removeItem(draftKey);
+    } catch {}
+  };
+
+  const scrollToLatest = useCallback(() => {
     const el = scrollRef.current;
-    if (!el || !msgs?.length) return;
-    const nearBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 180;
-    const lastMine = msgs[msgs.length - 1]?.mine;
-    if (nearBottom || lastMine) el.scrollTop = el.scrollHeight;
+    if (!el) return;
+    el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
+    atBottomRef.current = true;
+    setPendingBelow(0);
+  }, []);
+
+  // Follow the latest message only when the reader is already at the bottom
+  // (or sends their own message). Reading history is never yanked downward.
+  useEffect(() => {
+    if (!msgs) return;
+    const added = Math.max(0, msgs.length - prevMsgCountRef.current);
+    const lastMine = msgs.length > 0 && msgs[msgs.length - 1]?.mine;
+    prevMsgCountRef.current = msgs.length;
+    if (lastMine) {
+      atBottomRef.current = true;
+      setPendingBelow(0);
+      requestAnimationFrame(() => { const el = scrollRef.current; if (el) el.scrollTop = el.scrollHeight; });
+    } else if (atBottomRef.current) {
+      requestAnimationFrame(() => { const el = scrollRef.current; if (el) el.scrollTop = el.scrollHeight; });
+    } else if (added > 0) {
+      setPendingBelow((count) => count + added);
+    }
   }, [msgs, typingOther]);
+
+  // When older messages are prepended into the visible window, keep the
+  // reader anchored to the same message instead of jumping.
+  useEffect(() => {
+    const anchor = olderAnchorRef.current;
+    const el = scrollRef.current;
+    if (!anchor || !el) return;
+    el.scrollTop = anchor.top + (el.scrollHeight - anchor.height);
+    olderAnchorRef.current = null;
+  }, [visibleCount]);
+
+  const onListScroll = () => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const nearBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 140;
+    atBottomRef.current = nearBottom;
+    if (nearBottom) setPendingBelow(0);
+  };
+
+  const loadOlder = () => {
+    const el = scrollRef.current;
+    if (el) olderAnchorRef.current = { height: el.scrollHeight, top: el.scrollTop };
+    setVisibleCount((count) => count + 50);
+  };
 
   const onDraftChange = (e) => {
     const v = e.target.value;
     setDraft(v);
+    persistDraft(v);
     const now = Date.now();
     if (v.trim() && now - lastTypeRef.current > 2000) {
       lastTypeRef.current = now;
@@ -165,6 +256,7 @@ export default function ChatPane({ otherUsername, showBack = false }) {
     const optimistic = { id: `temp-${ts}`, from: anonNow ? (session.anonymousId || 'anonymous') : me, ownerId: me, isAnonymous: anonNow, text, createdAt: ts, mine: true };
     setMsgs((m) => [...(m || []), optimistic]);
     setDraft('');
+    persistDraft('');
     setTyping(convId, me, 0);
     if (typeof navigator !== 'undefined' && !navigator.onLine) {
       await enqueueAction({ type: 'message', userId: me, payload: {
@@ -192,8 +284,17 @@ export default function ChatPane({ otherUsername, showBack = false }) {
     } catch {
       setMsgs((m) => (m || []).filter((x) => x.id !== optimistic.id));
       setDraft(text);
+      persistDraft(text);
     } finally { setSending(false); inputRef.current?.focus(); }
   };
+
+  // Auto-grow the composer up to a cap; beyond it the textarea scrolls internally.
+  useEffect(() => {
+    const input = inputRef.current;
+    if (!input) return;
+    input.style.height = 'auto';
+    input.style.height = `${Math.min(input.scrollHeight, 120)}px`;
+  }, [draft]);
 
   if (!session) {
     return (
@@ -211,6 +312,9 @@ export default function ChatPane({ otherUsername, showBack = false }) {
     );
   }
 
+  const visibleMsgs = msgs ? msgs.slice(-visibleCount) : msgs;
+  const hiddenOlderCount = msgs ? Math.max(0, msgs.length - visibleMsgs.length) : 0;
+
   const lastMineIdx = msgs ? msgs.reduce((acc, m, i) => (m.mine ? i : acc), -1) : -1;
   const statusOf = (m) => {
     if (!m.mine) return null;
@@ -223,7 +327,7 @@ export default function ChatPane({ otherUsername, showBack = false }) {
   const lastStatus = lastMineIdx >= 0 ? statusOf(msgs[lastMineIdx]) : null;
 
   return (
-    <div className="chat-pane">
+    <div className="chat-pane" ref={paneRef}>
       <div className="chat-head">
         {showBack && (
           <Link href="/messages" className="grid h-9 w-9 place-items-center rounded-full hover:bg-[var(--g100)]" aria-label="Back to message list"><ArrowLeft size={19} /></Link>
@@ -245,7 +349,8 @@ export default function ChatPane({ otherUsername, showBack = false }) {
         </Link>
       </div>
 
-      <div className="chat-scroll" ref={scrollRef}>
+      <div className="chat-scroll-wrap">
+      <div className="chat-scroll" ref={scrollRef} onScroll={onListScroll}>
         {msgs === null ? (
           <div className="grid gap-3">
             <div className="skeleton" style={{ minHeight: 50, width: '55%' }} />
@@ -260,7 +365,13 @@ export default function ChatPane({ otherUsername, showBack = false }) {
           </div>
         ) : (
           <div className="chat-scroll-inner">
-            {msgs.map((m, i) => {
+            {hiddenOlderCount > 0 && (
+              <button type="button" className="chat-load-older" onClick={loadOlder}>
+                Load older messages ({hiddenOlderCount} more)
+              </button>
+            )}
+            {visibleMsgs.map((m, vi) => {
+              const i = msgs.length - visibleMsgs.length + vi;
               const showDate = i === 0 || !sameDay(msgs[i - 1].createdAt || 0, m.createdAt || 0);
               const grouped = i > 0 && msgs[i - 1].mine === m.mine && !showDate;
               return (
@@ -281,12 +392,28 @@ export default function ChatPane({ otherUsername, showBack = false }) {
           </div>
         )}
       </div>
+      {pendingBelow > 0 && (
+        <button type="button" className="chat-jump-latest" onClick={scrollToLatest}>
+          ↓ {pendingBelow} new message{pendingBelow > 1 ? 's' : ''}
+        </button>
+      )}
+      </div>
 
       <form onSubmit={send} className="chat-input-row">
-        <input
+        <textarea
           ref={inputRef}
-          value={draft} onChange={onDraftChange}
-          placeholder={`Message ${other.name}...`} aria-label="Write a message" maxLength={1000}
+          value={draft}
+          onChange={onDraftChange}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+              e.preventDefault();
+              e.currentTarget.form?.requestSubmit();
+            }
+          }}
+          placeholder={`Message ${other.name}...`}
+          aria-label="Write a message"
+          maxLength={1000}
+          rows={1}
         />
         <button type="submit" className="chat-send" disabled={!draft.trim() || sending} aria-label="Send message">
           {sending ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} />}

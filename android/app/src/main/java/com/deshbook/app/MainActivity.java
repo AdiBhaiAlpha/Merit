@@ -6,12 +6,22 @@ import android.app.Activity;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.content.res.Configuration;
 import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.PowerManager;
 import android.provider.Settings;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
@@ -28,6 +38,11 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
+import androidx.core.graphics.Insets;
+import androidx.core.splashscreen.SplashScreen;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.webkit.WebViewAssetLoader;
 
 import org.json.JSONObject;
@@ -47,6 +62,14 @@ public class MainActivity extends AppCompatActivity {
     private WebView webView;
     private ValueCallback<Uri[]> fileCallback;
     private String pendingDeepPath = null;
+    private final long splashStartMs = System.currentTimeMillis();
+    private volatile boolean pageReady = false;
+    private boolean splashHidden = false;
+    private boolean webDark = false;
+    private View splashOverlay;
+    private final Handler splashHandler = new Handler(Looper.getMainLooper());
+    private Runnable splashTick;
+    private Runnable splashFallback;
 
     private final ActivityResultLauncher<Intent> filePickerLauncher =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
@@ -76,10 +99,27 @@ public class MainActivity extends AppCompatActivity {
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // Native system splash first (no blank flash), kept until the bundled
+        // app's first page actually finishes loading (with an 8s safety cap).
+        SplashScreen splash = SplashScreen.installSplashScreen(this);
+        splash.setKeepOnScreenCondition(() -> !pageReady && System.currentTimeMillis() - splashStartMs < 8000);
         super.onCreate(savedInstanceState);
 
+        webDark = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
+                == Configuration.UI_MODE_NIGHT_YES;
+        setupEdgeToEdge();
+
         webView = new WebView(this);
-        setContentView(webView);
+        FrameLayout root = new FrameLayout(this);
+        root.addView(webView, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        splashOverlay = buildSplashOverlay();
+        root.addView(splashOverlay, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        setContentView(root);
+        applyWindowInsets(root);
+        splashFallback = this::hideSplashOverlay;
+        splashHandler.postDelayed(splashFallback, 8000);
 
         WebSettings s = webView.getSettings();
         s.setJavaScriptEnabled(true);
@@ -135,6 +175,7 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
+                hideSplashOverlay();
                 if (pendingDeepPath != null) {
                     String p = pendingDeepPath;
                     pendingDeepPath = null;
@@ -181,6 +222,106 @@ public class MainActivity extends AppCompatActivity {
             startUrl = ASSET_ORIGIN + (pendingDeepPath.startsWith("/") ? pendingDeepPath : "/" + pendingDeepPath);
         }
         webView.loadUrl(startUrl);
+    }
+
+    private int dp(float value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
+    private void setupEdgeToEdge() {
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+        getWindow().setStatusBarColor(Color.TRANSPARENT);
+        getWindow().setNavigationBarColor(Color.TRANSPARENT);
+        applyBarAppearance();
+    }
+
+    private void applyBarAppearance() {
+        try {
+            androidx.core.view.WindowInsetsControllerCompat controller =
+                    WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+            // Splash surface is light (#F2F8F4): dark icons. Once the app loads,
+            // the green Merit header owns the status bar: light icons.
+            controller.setAppearanceLightStatusBars(splashOverlay == null || !splashHidden);
+            controller.setAppearanceLightNavigationBars(!webDark);
+        } catch (Exception ignored) {}
+    }
+
+    private void applyWindowInsets(View root) {
+        ViewCompat.setOnApplyWindowInsetsListener(root, (view, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.statusBars() | WindowInsetsCompat.Type.navigationBars());
+            view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+            return insets;
+        });
+    }
+
+    private View buildSplashOverlay() {
+        LinearLayout overlay = new LinearLayout(this);
+        overlay.setOrientation(LinearLayout.VERTICAL);
+        overlay.setGravity(Gravity.CENTER);
+        overlay.setBackgroundColor(Color.parseColor("#F2F8F4"));
+
+        ImageView logo = new ImageView(this);
+        logo.setImageResource(R.drawable.ic_launcher_foreground);
+        logo.setContentDescription("Merit");
+        LinearLayout.LayoutParams logoParams = new LinearLayout.LayoutParams(dp(96), dp(96));
+        overlay.addView(logo, logoParams);
+
+        LinearLayout dots = new LinearLayout(this);
+        dots.setOrientation(LinearLayout.HORIZONTAL);
+        dots.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams dotsParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        dotsParams.topMargin = dp(28);
+        int[] colors = {Color.parseColor("#087C4C"), Color.parseColor("#FFD500"),
+                Color.parseColor("#009FE3"), Color.parseColor("#E6007E"), Color.parseColor("#087C4C")};
+        View[] dotViews = new View[colors.length];
+        for (int i = 0; i < colors.length; i++) {
+            View dot = new View(this);
+            GradientDrawable shape = new GradientDrawable();
+            shape.setShape(GradientDrawable.OVAL);
+            shape.setColor(colors[i]);
+            dot.setBackground(shape);
+            dot.setAlpha(0.3f);
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(dp(10), dp(10));
+            p.setMargins(dp(5), 0, dp(5), 0);
+            dots.addView(dot, p);
+            dotViews[i] = dot;
+        }
+        overlay.addView(dots, dotsParams);
+
+        final int[] active = {0};
+        splashTick = () -> {
+            for (int i = 0; i < dotViews.length; i++) {
+                boolean on = i == active[0] % dotViews.length || i == (active[0] + 1) % dotViews.length;
+                dotViews[i].animate().alpha(on ? 1f : 0.3f).scaleX(on ? 1.25f : 1f).scaleY(on ? 1.25f : 1f).setDuration(160).start();
+            }
+            active[0]++;
+            splashHandler.postDelayed(splashTick, 180);
+        };
+        splashHandler.post(splashTick);
+        return overlay;
+    }
+
+    private void hideSplashOverlay() {
+        if (splashHidden) return;
+        splashHidden = true;
+        pageReady = true;
+        if (splashTick != null) splashHandler.removeCallbacks(splashTick);
+        if (splashFallback != null) splashHandler.removeCallbacks(splashFallback);
+        applyBarAppearance();
+        final View overlay = splashOverlay;
+        if (overlay != null && overlay.getParent() != null) {
+            overlay.animate().alpha(0f).setDuration(250).withEndAction(() -> {
+                ViewGroup parent = (ViewGroup) overlay.getParent();
+                if (parent != null) parent.removeView(overlay);
+            }).start();
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        splashHandler.removeCallbacksAndMessages(null);
+        super.onDestroy();
     }
 
     @Nullable
@@ -378,12 +519,11 @@ public class MainActivity extends AppCompatActivity {
 
         @JavascriptInterface
         public void setTheme(String mode) {
+            webDark = "dark".equals(mode);
             runOnUiThread(() -> {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                    getWindow().setStatusBarColor(
-                            "dark".equals(mode) ? Color.parseColor("#0D1411") : Color.parseColor("#06603A")
-                    );
-                }
+                getWindow().setStatusBarColor(Color.TRANSPARENT);
+                getWindow().setNavigationBarColor(Color.TRANSPARENT);
+                applyBarAppearance();
             });
         }
 

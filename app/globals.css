@@ -4,96 +4,6 @@
 
 @custom-variant hover (&:hover);
 
-@font-face {
-  font-family: "Hind Siliguri";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("/assets/fonts/ijw-os5ju-qtsy-llr5j-n4cx-beo-rg-50v-qvk.woff2") format("woff2");
-  unicode-range: U+951-952, U+964-965, U+980-9FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1;
-}
-
-@font-face {
-  font-family: "Hind Siliguri";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("/assets/fonts/ijw-os5ju-qtsy-llr5j-n4cx-beo-rg-50u-yvk.woff2") format("woff2");
-  unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "Hind Siliguri";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("/assets/fonts/ijw-os5ju-qtsy-llr5j-n4cx-beo-rep-0v-qvk.woff2") format("woff2");
-  unicode-range: U+951-952, U+964-965, U+980-9FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1;
-}
-
-@font-face {
-  font-family: "Hind Siliguri";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("/assets/fonts/ijw-os5ju-qtsy-llr5j-n4cx-beo-rcf-0v-qvk.woff2") format("woff2");
-  unicode-range: U+951-952, U+964-965, U+980-9FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1;
-}
-
-@font-face {
-  font-family: "Hind Siliguri";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("/assets/fonts/ijw-os5ju-qtsy-llr5j-n4cx-beo-rcf-0u-yvk.woff2") format("woff2");
-  unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: Inter;
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/assets/fonts/uc-c73-fwr-k3i-lte-hu-s-n-vmr-mx-cp50-sj.woff2") format("woff2");
-  unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: Inter;
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("/assets/fonts/uc-c73-fwr-k3i-lte-hu-s-n-vmr-mx-cp50-sj.woff2") format("woff2");
-  unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: Inter;
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("/assets/fonts/uc-c73-fwr-k3i-lte-hu-s-n-vmr-mx-cp50-sj.woff2") format("woff2");
-  unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: Inter;
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("/assets/fonts/uc-c73-fwr-k3i-lte-hu-s-n-vmr-mx-cp50-sj.woff2") format("woff2");
-  unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: Inter;
-  font-style: normal;
-  font-weight: 800;
-  font-display: swap;
-  src: url("/assets/fonts/uc-c73-fwr-k3i-lte-hu-s-n-vmr-mx-cp50-sj.woff2") format("woff2");
-  unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
 
 /* ============================================================
    Merit design system
@@ -125,7 +35,7 @@
     --line: #d9eadf;
     --color-border: #cfe9da;
     --color-green-light: #d3eedd;
-    --font-main: "Hind Siliguri", Inter, sans-serif;
+    --font-main: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Bengali", "Noto Sans", sans-serif;
     /* Physics-feel easings */
     --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
     --spring-soft: cubic-bezier(0.22, 1.4, 0.36, 1);
@@ -137,7 +47,7 @@
   }
 
   html {
-    font-family: Inter, "Hind Siliguri", system-ui, sans-serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Bengali", "Noto Sans", sans-serif;
     line-height: 1.5;
     color: #17211c;
     background: #f5f7f6;
@@ -3217,6 +3127,26 @@ html[data-theme="dark"] .conv-row.is-selected { background: #263b53; }
 .post-meta-time { flex: none; white-space: nowrap; color: inherit; text-decoration: none; }
 .settings-cats { display: flex; flex-wrap: wrap; }
 @media (min-width: 681px) { .settings-cats { flex-wrap: nowrap; overflow-x: auto; } }
+.profile-back-btn {
+  display: inline-grid; place-items: center; width: 38px; height: 38px; margin-bottom: 10px;
+  border-radius: 50%; background: #fff; border: 1px solid var(--line); color: var(--g700);
+  box-shadow: rgba(6,78,50,.08) 0 2px 8px;
+}
+.profile-back-btn:hover { background: var(--g100); }
+html[data-theme="dark"] .profile-back-btn { background: #242526; }
+.search-page-form {
+  height: 48px; border: 1.5px solid #b9c4bb; background: #fff; border-radius: 999px;
+  box-shadow: rgba(6,78,50,.10) 0 4px 14px -6px;
+}
+.search-page-form:focus-within { border-color: var(--g700); background: #fff; box-shadow: rgba(8,124,76,.22) 0 0 0 3px; }
+.search-page-form input { font-size: 16px; min-width: 0; }
+html[data-theme="dark"] .search-page-form { background: #242526; border-color: #4b4f56; }
+.search-recent-row {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px;
+  padding: 8px 6px; border: 0; border-bottom: 1px solid var(--line); background: none;
+  color: var(--ink); cursor: pointer; font-size: 14px;
+}
+.search-recent-row:hover { background: var(--g100); }
 .account-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 640px) { .account-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 

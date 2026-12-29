@@ -18,6 +18,18 @@ function SearchResults() {
   const q = (params.get('q') || '').trim().toLowerCase();
   const [users, setUsers] = useState(null);
   const [posts, setPosts] = useState(null);
+  const [recents, setRecents] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('merit-recent-searches') || '[]'); } catch { return []; }
+  });
+  const saveRecent = (term) => {
+    const clean = term.trim();
+    if (!clean) return;
+    setRecents((prev) => {
+      const next = [clean, ...prev.filter((x) => x.toLowerCase() !== clean.toLowerCase())].slice(0, 8);
+      try { localStorage.setItem('merit-recent-searches', JSON.stringify(next)); } catch {}
+      return next;
+    });
+  };
 
   useEffect(() => {
     (async () => {
@@ -40,9 +52,9 @@ function SearchResults() {
       <main className="min-w-0">
         <h1 className="page-title flex items-center gap-2"><Search size={24} className="text-[var(--g700)]" /> Search</h1>
         <form
-          className="conv-search mb-3"
+          className="conv-search search-page-form mb-3"
           role="search"
-          onSubmit={(e) => { e.preventDefault(); router.push(draft.trim() ? `/search?q=${encodeURIComponent(draft.trim())}` : '/search'); }}
+          onSubmit={(e) => { e.preventDefault(); saveRecent(draft); router.push(draft.trim() ? `/search?q=${encodeURIComponent(draft.trim())}` : '/search'); }}
         >
           <Search size={16} className="shrink-0 text-[var(--ink3)]" />
           <input
@@ -58,7 +70,32 @@ function SearchResults() {
         {users === null || posts === null ? (
           <div className="grid gap-3"><div className="skeleton" /><div className="skeleton" /></div>
         ) : !q ? (
-          <section className="glass-card"><p className="font-semibold text-[var(--ink3)]">Trending: <Link className="tag-chip ml-1" href="/search?q=Merit">Merit.</Link> <Link className="tag-chip" href="/search?q=Wishes">Wishes</Link></p></section>
+          <section className="glass-card">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-[15px] font-bold text-[var(--ink)]">Recent searches</h2>
+              {recents.length > 0 && (
+                <button
+                  type="button"
+                  className="text-[12.5px] font-semibold text-[var(--g700)] hover:underline"
+                  onClick={() => { setRecents([]); try { localStorage.removeItem('merit-recent-searches'); } catch {} }}
+                >
+                  Clear all
+                </button>
+              )}
+            </div>
+            {recents.length === 0 ? (
+              <p className="mt-2 text-[13.5px] font-semibold text-[var(--ink3)]">Your recent searches will appear here.</p>
+            ) : (
+              <div className="mt-2 grid">
+                {recents.map((term) => (
+                  <button key={term} type="button" className="search-recent-row" onClick={() => router.push(`/search?q=${encodeURIComponent(term)}`)}>
+                    <Search size={16} className="shrink-0 text-[var(--ink3)]" />
+                    <span className="min-w-0 flex-1 truncate text-left">{term}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </section>
         ) : (
           <>
             {matchedUsers.length > 0 && (

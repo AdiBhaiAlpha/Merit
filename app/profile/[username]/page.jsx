@@ -4,7 +4,7 @@ import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { useParams, usePathname, useRouter } from 'next/navigation';
 import {
-  Briefcase, CalendarDays, Camera, Check, ChevronDown, EyeOff, GraduationCap, Grid3X3,
+  ArrowLeft, Briefcase, CalendarDays, Camera, Check, EyeOff, GraduationCap, Grid3X3,
   Image as ImageIcon, Link2, Loader2, MapPin, MessageSquare, MoreHorizontal, Pencil, UserCheck, UserPlus, Users, X,
 } from 'lucide-react';
 import Sidebar from '@/components/Sidebar';
@@ -39,10 +39,10 @@ export default function ProfilePage() {
   const [posts, setPosts] = useState(null);
   const [notFound, setNotFound] = useState(false);
   const [tab, setTab] = useState('posts'); // 'posts' | 'about' | 'photos' | 'following'
-  const [moreOpen, setMoreOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [sentRequest, setSentRequest] = useState(false);
   const [receivedRequest, setReceivedRequest] = useState(null);
+  const [confirmAsk, setConfirmAsk] = useState(false);
   const [refreshTick, setRefreshTick] = useState(0);
   useEffect(() => {
     const h = () => setRefreshTick((x) => x + 1);
@@ -388,7 +388,7 @@ export default function ProfilePage() {
     <div className="app-shell">
       <Sidebar />
       <main className="min-w-0">
-        <Link href="/" className="mb-3 inline-block text-[14px] font-bold text-[var(--g700)]">← Back to newsfeed</Link>
+        <Link href="/" className="profile-back-btn" aria-label="Back to newsfeed" title="Back to newsfeed"><ArrowLeft size={19} /></Link>
 
         {/* Facebook-style Profile Hero Card */}
         <section className="glass-card p-0! overflow-hidden mb-4">
@@ -403,7 +403,7 @@ export default function ProfilePage() {
             )}
           </div>
 
-          <div className="relative -mt-6 mb-2 px-5 flex flex-wrap items-start gap-x-3 gap-y-2 max-[680px]:-mt-3 max-[680px]:px-3">
+          <div className="relative -mt-6 mb-2 px-5 flex flex-wrap items-start gap-x-3 gap-y-2 max-[680px]:-mt-10 max-[680px]:px-3">
             <Avatar name={user.name} src={user.avatar} size={84} />
             <div className="profile-info-text profile-id-col min-w-0">
               <h1 className="profile-name flex items-baseline gap-1.5 text-[20px] leading-[1.15] font-extrabold">
@@ -418,6 +418,13 @@ export default function ProfilePage() {
                 )}
               </h1>
               <p className="mt-[1px] text-[12.5px] leading-snug text-[var(--ink3)]">@{user.username}</p>
+              <div className="profile-stats mt-1 flex flex-wrap items-center gap-x-1.5 text-[12px] leading-snug text-[var(--ink3)]">
+                <button type="button" className="profile-stat-btn" onClick={() => setTab('posts')}><b>{fmt(posts?.length || 0)}</b> Posts</button>
+                <span aria-hidden="true">·</span>
+                <button type="button" className="profile-stat-btn" onClick={() => goFriends('friends-followers')}><b>{fmt(followerUsers.length)}</b> Followers</button>
+                <span aria-hidden="true">·</span>
+                <button type="button" className="profile-stat-btn" onClick={() => goFriends('friends-following')}><b>{fmt(followingUsers.length)}</b> Following</button>
+              </div>
               {user.bio && <p className="profile-bio">{user.bio}</p>}
             </div>
 
@@ -440,12 +447,18 @@ export default function ProfilePage() {
               ) : (
                 <>
                   {receivedRequest ? (
-                    <>
-                      <button type="button" className="primary-btn" onClick={handleConfirmRequest}>
+                    confirmAsk ? (
+                      <>
+                        <button type="button" className="primary-btn" onClick={() => { setConfirmAsk(false); handleConfirmRequest(); }}>
+                          <UserCheck size={16} /> Confirm request
+                        </button>
+                        <button type="button" className="chip-btn" onClick={() => setConfirmAsk(false)}>No, cancel</button>
+                      </>
+                    ) : (
+                      <button type="button" className="primary-btn" onClick={() => setConfirmAsk(true)}>
                         <UserCheck size={16} /> Confirm
                       </button>
-                      <button type="button" className="chip-btn" onClick={handleDeleteRequest}>Delete</button>
-                    </>
+                    )
                   ) : sentRequest ? (
                     <button type="button" className="profile-action-btn" onClick={handleCancelRequest} aria-label="Cancel friend request">
                       <UserCheck size={16} /> Request Sent
@@ -500,16 +513,6 @@ export default function ProfilePage() {
             </div>
           </div>
 
-          <div className="px-5 pb-3.5">
-            <div className="profile-stats mt-1.5 flex flex-wrap items-center gap-x-1.5 text-[13px] text-[var(--ink3)]">
-              <button type="button" className="profile-stat-btn" onClick={() => setTab('posts')}><b>{fmt(posts?.length || 0)}</b> Posts</button>
-              <span aria-hidden="true">·</span>
-              <button type="button" className="profile-stat-btn" onClick={() => goFriends('friends-followers')}><b>{fmt(followerUsers.length)}</b> Followers</button>
-              <span aria-hidden="true">·</span>
-              <button type="button" className="profile-stat-btn" onClick={() => goFriends('friends-following')}><b>{fmt(followingUsers.length)}</b> Following</button>
-            </div>
-          </div>
-
           {/* Profile Tabs */}
           <div className="profile-nav" role="tablist" aria-label="Profile sections" onKeyDown={onTabKeyDown}>
             {[
@@ -529,32 +532,6 @@ export default function ProfilePage() {
                 {label}
               </button>
             ))}
-            <div
-              className="profile-more-wrap"
-              onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setMoreOpen(false); }}
-            >
-              <button
-                type="button"
-                className={`profile-tab ${tab === 'followers' ? 'is-active' : ''}`}
-                aria-haspopup="menu"
-                aria-expanded={moreOpen}
-                onClick={() => setMoreOpen((v) => !v)}
-              >
-                More <ChevronDown size={15} strokeWidth={2.4} />
-              </button>
-              {moreOpen && (
-                <div className="profile-more-menu" role="menu" aria-label="More profile sections">
-                  <button
-                    type="button"
-                    role="menuitem"
-                    className="profile-more-item"
-                    onClick={() => { setMoreOpen(false); goFriends('friends-followers'); }}
-                  >
-                    Followers <span>{fmt(followerUsers.length)}</span>
-                  </button>
-                </div>
-              )}
-            </div>
           </div>
         </section>
 

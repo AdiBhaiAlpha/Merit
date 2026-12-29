@@ -35,9 +35,6 @@ export default function FriendsPage() {
       <main className="min-w-0">
         <h1 className="page-title">Friends</h1>
         <p className="page-sub mb-4">Find people, follow them, and see their posts in your newsfeed.</p>
-        <div className="mobile-only-widgets">
-          <RightPanel sections={['active', 'suggestions']} />
-        </div>
         {users === null ? (
           <div className="grid gap-3"><div className="skeleton" /><div className="skeleton" /></div>
         ) : (
@@ -55,7 +52,7 @@ export default function FriendsPage() {
                     <button type="button" className={`follow-btn ${isFollowing ? 'is-following' : ''}`} onClick={() => toggleFollowing(u.username)} aria-pressed={isFollowing}>
                       {isFollowing ? <><UserCheck size={15} /> Following</> : <><UserPlus size={15} /> Follow</>}
                     </button>
-                    <Link href={`/messages/${u.username}`} className="chip-btn shrink-0">Message</Link>
+                    <Link href={`/messages/${u.username}`} className="chip-btn shrink-0 max-[640px]:hidden">Message</Link>
                   </div>
                 </Reveal>
               );

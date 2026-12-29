@@ -10,6 +10,7 @@ import NativeBridge from '@/components/NativeBridge';
 import PullToRefresh from '@/components/PullToRefresh';
 import OfflineSync from '@/components/OfflineSync';
 import FeedAppPopup from '@/components/FeedAppPopup';
+import SiteFooter from '@/components/SiteFooter';
 
 export const metadata = {
   metadataBase: new URL('https://merit.asf.run'),
@@ -77,14 +78,7 @@ export default function RootLayout({ children }) {
         <Header />
         <PullToRefresh>{children}</PullToRefresh>
         <OfflineSync />
-        <footer className="pb-24 pt-4 text-center text-[12px] text-[var(--ink3)] min-[681px]:pb-6">
-          <div>Merit. · 2026 · Connecting people with people</div>
-          <div className="site-footer-links mt-1 flex flex-wrap justify-center gap-x-1.5 gap-y-1 text-[11.5px]">
-            {[['privacy','Privacy'],['terms','Terms'],['advertising','Advertising'],['ad-choices','Ad Choices'],['cookies','Cookies'],['more','More']].map(([slug, label], i) => (
-              <span key={slug}>{i > 0 && <span aria-hidden="true">· </span>}<Link href={`/legal/${slug}`} className="hover:underline">{label}</Link></span>
-            ))}
-          </div>
-        </footer>
+        <SiteFooter />
         <FeedAppPopup />
         <BottomNav />
         <InstallPrompt />

@@ -15,7 +15,7 @@ import { SEED_POSTS } from '@/lib/seed';
 export default function NotificationsPage() {
   const session = useSession();
   const prefs = usePrefs();
-  const [remote, setRemote] = useState([]);
+  const [remote, setRemote] = useState(null);
   const [seedNotes, setSeedNotes] = useState([]);
   const [readIds, setReadIds] = useState(() => {
     try { return JSON.parse(localStorage.getItem('deshbook-read-notifs') || '[]'); } catch { return []; }
@@ -24,7 +24,7 @@ export default function NotificationsPage() {
   useEffect(() => {
     if (!session) return;
     const key = session.id || session.username;
-    getNotifications(key).then(setRemote).catch(() => {});
+    getNotifications(key).then((ns) => setRemote(ns || [])).catch(() => setRemote([]));
     getPosts().then((posts) => {
       const source = posts && posts.length ? posts : SEED_POSTS;
       const mine = source.filter((p) => p.username === session.username);
@@ -48,7 +48,7 @@ export default function NotificationsPage() {
   const all = useMemo(() => {
     const seen = new Set();
     const np = prefs.notifPrefs || {};
-    return [...remote, ...seedNotes]
+    return [...(remote || []), ...seedNotes]
       .filter((n) => {
         if (n.type === 'reaction' && np.reactions === false) return false;
         if (n.type === 'comment' && np.comments === false) return false;
@@ -67,7 +67,7 @@ export default function NotificationsPage() {
     try { localStorage.setItem('deshbook-read-notifs', JSON.stringify(ids)); } catch {}
     // Persist read state so the header dot really disappears everywhere.
     const key = session?.id || session?.username;
-    remote.forEach((n) => { if (!n.read) patchNotification(key, n.id, { read: true }); });
+    (remote || []).forEach((n) => { if (!n.read) patchNotification(key, n.id, { read: true }); });
     setRemote((rs) => rs.map((n) => ({ ...n, read: true })));
     notifyUnreadChanged();
   };
@@ -95,7 +95,13 @@ export default function NotificationsPage() {
             <button type="button" className="chip-btn" onClick={markAllRead}><CheckCheck size={16} /> Mark all read</button>
           )}
         </div>
-        {all.length === 0 ? (
+        {remote === null ? (
+          <div className="grid gap-3" aria-label="Loading notifications">
+            <div className="skeleton" style={{ minHeight: 72 }} />
+            <div className="skeleton" style={{ minHeight: 72 }} />
+            <div className="skeleton" style={{ minHeight: 72 }} />
+          </div>
+        ) : all.length === 0 ? (
           <section className="glass-card text-center">
             <BellOff size={34} className="mx-auto text-[var(--ink3)]" />
             <p className="mt-3 font-bold text-[var(--g900)]">No notifications.</p>

@@ -1,7 +1,7 @@
 'use client';
 import { Suspense, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { Search } from 'lucide-react';
 import Sidebar from '@/components/Sidebar';
 import RightPanel from '@/components/RightPanel';
@@ -13,6 +13,8 @@ import { SEED_POSTS } from '@/lib/seed';
 
 function SearchResults() {
   const params = useSearchParams();
+  const router = useRouter();
+  const [draft, setDraft] = useState(params.get('q') || '');
   const q = (params.get('q') || '').trim().toLowerCase();
   const [users, setUsers] = useState(null);
   const [posts, setPosts] = useState(null);
@@ -37,7 +39,21 @@ function SearchResults() {
       <Sidebar />
       <main className="min-w-0">
         <h1 className="page-title flex items-center gap-2"><Search size={24} className="text-[var(--g700)]" /> Search</h1>
-        <p className="page-sub mb-4">{q ? `"${params.get('q')}" results` : 'Type in the search box above to find people and posts.'}</p>
+        <form
+          className="conv-search mb-3"
+          role="search"
+          onSubmit={(e) => { e.preventDefault(); router.push(draft.trim() ? `/search?q=${encodeURIComponent(draft.trim())}` : '/search'); }}
+        >
+          <Search size={16} className="shrink-0 text-[var(--ink3)]" />
+          <input
+            autoFocus
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            placeholder="Search people and posts"
+            aria-label="Search people and posts"
+          />
+        </form>
+        <p className="page-sub mb-4">{q ? `"${params.get('q')}" results` : 'Find people and posts on Merit.'}</p>
 
         {users === null || posts === null ? (
           <div className="grid gap-3"><div className="skeleton" /><div className="skeleton" /></div>

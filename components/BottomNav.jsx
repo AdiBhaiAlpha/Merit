@@ -5,6 +5,7 @@ import { Bell, Plus, UsersRound } from 'lucide-react';
 import Avatar from './Avatar';
 import { useSession, useUnread } from '@/lib/client';
 import { formatCount, usePrefs } from '@/lib/preferences';
+import { getRailVisibility } from '@/lib/navigationPolicy';
 
 // Mobile-only bottom navigation (Facebook-style): this is THE mobile nav.
 // the header hamburger/drawer was removed so nothing is duplicated.
@@ -16,6 +17,10 @@ export default function BottomNav() {
   const prefs = usePrefs();
   const unread = useUnread(session?.username);
   const fmt = (n) => formatCount(n, 'en');
+
+  // Focused/immersive routes (create flows, auth, legal, active chat) hide
+  // the mobile bottom nav too — visibility follows the same central policy.
+  if (!getRailVisibility(pathname).showLeftRail) return null;
 
   const openComposer = () => router.push('/post/create');
 

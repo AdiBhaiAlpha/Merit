@@ -5,9 +5,9 @@ import { Apple, AppWindow, Download, MonitorSmartphone, Share, Smartphone } from
 import Sidebar from '@/components/Sidebar';
 import { isNativeApp as detectNativeApp } from '@/lib/platform/bridge';
 
-const APK_URL = 'https://github.com/AdiBhaiAlpha/Merit/releases/download/v1.0.9/Merit-Android.apk';
+const APK_URL = 'https://github.com/AdiBhaiAlpha/Merit/releases/download/v1.1.0/Merit-Android.apk';
 const APK_FILENAME = 'Merit-Android.apk';
-const APK_VERSION = '1.0.9';
+const APK_VERSION = '1.1.0';
 const APK_SIZE = '35.1 MiB';
 const APK_MIN_ANDROID = 'Android 5.0+ (API 21)';
 

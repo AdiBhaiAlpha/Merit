@@ -501,8 +501,8 @@ export default function PostCard({
               {sharedPost && <span className="text-[13px] font-medium text-[var(--ink3)]">shared a post</span>}
             </div>
             <small className="mt-[2px] flex items-center gap-1.5 truncate text-[12.5px] text-[var(--ink3)]">
-              <span>@{post.username}</span>
-              {ts && <span>· {ts}</span>}
+              <span className="post-handle">@{post.username}</span>
+              {ts && <Link href={`/post/${post.id}`} className="post-meta-time hover:underline">· {ts}</Link>}
               <span>·</span>
               <AudienceBadge audience={post.audience} />
             </small>
@@ -510,7 +510,6 @@ export default function PostCard({
           </div>
 
           <div className="relative flex items-center gap-1" ref={menuRef}>
-            <Link href={`/post/${post.id}`} className="post-time-link" title="Open the post page">Open</Link>
             <button
               type="button"
               className="post-menu-btn"

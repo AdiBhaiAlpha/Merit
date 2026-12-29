@@ -570,7 +570,7 @@ html[data-theme="dark"] .cmyk-dots i:nth-child(4),
 .feed-tab.is-active { background: linear-gradient(135deg,var(--g600),var(--g700)); color: #fff; box-shadow: rgba(8,124,76,.25) 0 6px 14px; }
 
 /* Skeleton shimmer */
-.skeleton { border-radius: 18px; min-height: 150px; background: linear-gradient(110deg, rgba(255,255,255,.75) 30%, rgba(227,244,234,.95) 50%, rgba(255,255,255,.75) 70%); background-size: 220% 100%; animation: shimmer 1.4s linear infinite; border: 1px solid var(--line); }
+.skeleton { box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0; border-radius: 18px; min-height: 150px; background: linear-gradient(110deg, rgba(255,255,255,.75) 30%, rgba(227,244,234,.95) 50%, rgba(255,255,255,.75) 70%); background-size: 220% 100%; animation: shimmer 1.4s linear infinite; border: 1px solid var(--line); }
 @keyframes shimmer { to { background-position: -220% 0; } }
 
 /* Auth / generic pages */
@@ -1120,7 +1120,8 @@ button.reaction-summary:hover .reaction-count-text { text-decoration: underline;
   border-radius: 8px 8px 0 0;
 }
 .profile-tab:hover { background: var(--g100); color: var(--g700); }
-.profile-tab.is-active { color: var(--g700); border-bottom-color: var(--g700); }
+.profile-tab.is-active { color: var(--g700); border-bottom-color: var(--g700); background: transparent; }
+.profile-tab.is-active:hover { background: transparent; }
 
 /* ---------- Account Center Stat Tiles ---------- */
 .stat-tile {
@@ -2347,8 +2348,10 @@ html[data-theme="dark"] .profile-action-btn.is-on { background: #263951; color: 
 /* Default DP silhouette + default cover placeholder (neutral, theme-aware) */
 .avatar-default { background: #e4e6eb; color: #a8abaf; overflow: hidden; }
 html[data-theme="dark"] .avatar-default { background: #3a3b3c; color: #7d7f82; }
-.profile-cover { background: #ced0d4 !important; animation: none !important; }
-html[data-theme="dark"] .profile-cover { background: #3a3b3c !important; }
+/* NOTE: background-color only — the `background` shorthand would reset an
+   inline background-image (the uploaded cover) to none. */
+.profile-cover { background-color: #ced0d4 !important; animation: none !important; }
+html[data-theme="dark"] .profile-cover { background-color: #3a3b3c !important; }
 .cover-thumb { background: #ced0d4; }
 html[data-theme="dark"] .cover-thumb { background: #3a3b3c; }
 .fb-story-fallback { background: #e4e6eb !important; color: #a8abaf; }
@@ -3209,8 +3212,38 @@ html[data-theme="dark"] .conv-row.is-selected { background: #263b53; }
 .account-tabs { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--line); margin-bottom: 16px; scrollbar-width: none; }
 .account-tabs::-webkit-scrollbar { display: none; }
 .account-tabs .profile-tab { flex: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.post-author { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; max-width: 100%; }
+.post-handle { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.post-meta-time { flex: none; white-space: nowrap; color: inherit; text-decoration: none; }
+.settings-cats { display: flex; flex-wrap: wrap; }
+@media (min-width: 681px) { .settings-cats { flex-wrap: nowrap; overflow-x: auto; } }
 .account-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 640px) { .account-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Rail visibility grid combinations (rails return null from layout when
+   hidden, so their columns must collapse instead of reserving empty space):
+   left+right = default 3-col; left-only = rail + fluid main;
+   right-only = fluid main + rail; neither = single centered column. */
+.app-shell:has(> .side-nav):not(:has(> .right-panel)):not(.dashboard-app-shell):not(.messages-app-shell) {
+  grid-template-columns: 230px minmax(0, 1fr);
+}
+.app-shell:not(:has(> .side-nav)):not(:has(> .right-panel)) {
+  grid-template-columns: minmax(0, 650px);
+}
+@media (min-width: 1200px) {
+  .app-shell:has(> .side-nav):not(:has(> .right-panel)):not(.dashboard-app-shell):not(.messages-app-shell) { grid-template-columns: minmax(230px, 288px) minmax(0, 1fr); }
+  .app-shell:not(:has(> .side-nav)):not(:has(> .right-panel)) { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 1440px) {
+  .app-shell:has(> .side-nav):not(:has(> .right-panel)):not(.dashboard-app-shell):not(.messages-app-shell) { grid-template-columns: minmax(260px, 300px) minmax(0, 1fr); }
+}
+@media (max-width: 1050px) {
+  .app-shell:has(> .side-nav):not(:has(> .right-panel)):not(.dashboard-app-shell):not(.messages-app-shell) { grid-template-columns: 190px minmax(0, 1fr); }
+  .app-shell:not(:has(> .side-nav)):not(:has(> .right-panel)) { grid-template-columns: minmax(0, 650px); }
+}
+@media (min-width: 681px) and (max-width: 900px) {
+  .app-shell:has(> .side-nav):not(:has(> .right-panel)):not(.dashboard-app-shell):not(.messages-app-shell) { grid-template-columns: 76px minmax(0, 1fr); }
+}
 
 /* ---------- Unified messaging workspace (one surface, two internal panels) ---------- */
 .app-shell > main.messages-shell {

@@ -877,7 +877,7 @@ export default function ChatPane({ otherUsername, showBack = false }) {
                 e.currentTarget.form?.requestSubmit();
               }
             }}
-            placeholder={`Message ${other.name}...`}
+            placeholder="Message"
             aria-label="Write a message"
             maxLength={1000}
             rows={1}

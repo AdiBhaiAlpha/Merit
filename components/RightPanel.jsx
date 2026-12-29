@@ -8,6 +8,8 @@ import { DISMISS_SUPPRESS_MS, REC_ALGO_VERSION, REC_TTL_MS, reconcileSnapshot, s
 import { SEED_POSTS } from '@/lib/seed';
 import { isOnline, timeAgo, toggleFollowing, useFollowing, usePresence, useSession } from '@/lib/client';
 import { loadActivityLog, loadProfile } from '@/lib/signals';
+import { usePathname } from 'next/navigation';
+import { getRailVisibility } from '@/lib/navigationPolicy';
 
 const WEEKLY_TARGET = 10;
 
@@ -59,6 +61,11 @@ function notifText(n) {
 }
 
 export default function RightPanel({ sections } = {}) {
+  const pathname = usePathname();
+  // When used as the global right rail (no `sections` prop), visibility is
+  // owned by the centralized route policy. Embedded widgets that pass
+  // `sections` are contextual content, not the rail, and always render.
+  const railVisible = sections ? true : getRailVisibility(pathname).showRightRail;
   const show = (k) => !sections || sections.includes(k);
   const session = useSession();
   const following = useFollowing();
@@ -70,6 +77,7 @@ export default function RightPanel({ sections } = {}) {
   const [stats, setStats] = useState({ streak: 0, weekly: 0, badges: [] });
 
   useEffect(() => {
+    if (!railVisible) return;
     getUsers().then((remote) => {
       const byName = new Map();
       (remote || []).forEach((u) => { if (u?.username) byName.set(u.username.toLowerCase(), u); });
@@ -78,7 +86,7 @@ export default function RightPanel({ sections } = {}) {
   }, []);
 
   useEffect(() => {
-    if (!session?.username) return;
+    if (!railVisible || !session?.username) return;
     getNotifications(session.username).then((ns) => setRecentNotifs(ns.slice(0, 3))).catch(() => {});
     const activity = loadActivityLog();
     const profile = loadProfile();
@@ -103,7 +111,7 @@ export default function RightPanel({ sections } = {}) {
   // Persistent friend recommendations: load snapshot first, regenerate
   // only when missing/expired, or incrementally fill free slots.
   useEffect(() => {
-    if (!session?.username || !users) return undefined;
+    if (!railVisible || !session?.username || !users) return undefined;
     let alive = true;
     (async () => {
       const uid = session.id || session.username;
@@ -155,6 +163,8 @@ export default function RightPanel({ sections } = {}) {
   }, [recNames, users, following, session?.username, dismissedRec]);
   const activeCandidates = useMemo(() => (users || []).filter((u) => u.username?.toLowerCase() !== session?.username?.toLowerCase()).slice(0, 6), [users, session?.username]);
   const weeklyPct = Math.round((stats.weekly / WEEKLY_TARGET) * 100);
+
+  if (!railVisible) return null;
 
   return (
     <aside className="right-panel" aria-label="Suggestions and activity">

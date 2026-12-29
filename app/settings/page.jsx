@@ -176,7 +176,7 @@ function SettingsContent() {
         </div>
 
         {/* Category Pills */}
-        <div className="flex gap-1.5 overflow-x-auto pb-2 mb-3" role="tablist" aria-label="Settings sections">
+        <div className="settings-cats gap-1.5 pb-2 mb-3" role="tablist" aria-label="Settings sections">
           {SECTIONS.map(({ id, label, icon: Icon }) => (
             <button
               key={id}

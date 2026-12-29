@@ -3,13 +3,22 @@ import { ImagePlus, LogIn, Smile } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Avatar from './Avatar';
-import { useSession } from '@/lib/client';
+import { useAuthState, useSession } from '@/lib/client';
 
 // Facebook-style trigger: clicking "What's on your mind?" opens the full-page
 // Create Post composer at /post/create.
 export default function Composer({ onPosted }) {
   const session = useSession();
+  const authState = useAuthState();
   const router = useRouter();
+
+  if (authState === 'loading') {
+    return (
+      <section className="glass-card composer" aria-label="Loading composer">
+        <span className="composer-input block" aria-hidden="true" />
+      </section>
+    );
+  }
 
   if (!session) {
     return (

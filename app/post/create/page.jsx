@@ -122,6 +122,9 @@ export default function CreatePostPage() {
         <div className="create-post-head">
           <Avatar name={session.name} src={session.avatar} size={40} ring={false} />
           <h1>Create post</h1>
+          <button type="submit" className="primary-btn ml-auto !px-4 !py-2 !min-h-[36px]" disabled={(!text.trim() && !files.length) || busy}>
+            {busy ? 'Posting…' : 'Post'}
+          </button>
           <Link href="/" className="create-post-close" aria-label="Close"><X size={20} /></Link>
         </div>
 

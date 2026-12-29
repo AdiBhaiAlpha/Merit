@@ -16,3 +16,6 @@ android/keystore.properties
 *.jks
 *.apk
 read/
+
+new-prompt/
+opencode-unlimited-usage/

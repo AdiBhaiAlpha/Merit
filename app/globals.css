@@ -3219,6 +3219,50 @@ html[data-theme="dark"] .search-page-form { background: #242526; border-color: #
   color: var(--ink); cursor: pointer; font-size: 14px;
 }
 .search-recent-row:hover { background: var(--g100); }
+/* Friends rows: desktop keeps "@username · bio" as line 2; mobile joins
+   the handle onto the name line ("Name - @username"), shows bio as line 2,
+   enlarges the avatar (handled in JS) and compacts action buttons to
+   icon-only (text label removed) so nothing wraps off-screen. */
+/* Friends icon tabs (Discover / Your Friends / Requests / Sent) */
+.friend-tabs {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+  padding: 6px; border-radius: 16px; border: 1px solid var(--line);
+  background: rgba(255,255,255,.8); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+html[data-theme="dark"] .friend-tabs { background: rgba(36,37,38,.85); }
+.friend-tab {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  min-height: 52px; padding: 8px 4px 6px; border-radius: 12px; border: 0; background: none;
+  color: var(--ink3); cursor: pointer; transition: background .2s, color .2s;
+}
+.friend-tab:hover { background: var(--g100); color: var(--g700); }
+.friend-tab.is-active { background: var(--g100); color: var(--g700); box-shadow: inset 0 0 0 1.5px var(--g600); }
+.friend-tab-ico { position: relative; display: grid; place-items: center; }
+.friend-tab-badge {
+  position: absolute; top: -6px; right: -10px; min-width: 17px; height: 17px; padding: 0 4px;
+  border-radius: 999px; background: var(--cmyk-m); color: #fff;
+  font-size: 10px; font-weight: 700; line-height: 17px; text-align: center;
+}
+.friend-tab-label { font-family: var(--font-pro); font-size: 11px; font-weight: 600; line-height: 1.15; text-align: center; }
+/* Friend/follow lists: Facebook-style photo cards in a multi-column grid on
+   wide screens; compact single-column rows on mobile/app widths. */
+.friend-cardwrap { display: none; }
+.friend-card-img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: var(--g100); }
+@media (min-width: 1024px) {
+  .friend-listgrid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .friend-rowwrap { display: none; }
+  .friend-cardwrap { display: block; height: 100%; }
+}
+.friend-handle { display: none; }
+.friend-sub-mobile { display: none; }
+@media (max-width: 640px) {
+  .friend-handle { display: inline; }
+  .friend-sub-desktop { display: none; }
+  .friend-sub-mobile { display: block; }
+  .friend-row .friend-btn-label { display: none; }
+  .friend-row .friend-primary { padding: 9px 11px; min-height: 38px; gap: 0; }
+  .friend-row .chip-btn { padding: 8px 10px; }
+}
 .account-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 640px) { .account-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 

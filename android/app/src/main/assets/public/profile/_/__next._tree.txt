@@ -1,6 +1,6 @@
-:HL["/_next/static/chunks/0ihyc1j9gtqrs.css","style"]
+:HL["/_next/static/chunks/358lclzs0jzpx.css","style"]
 :HL["/fonts/BenSenHandwriting.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"username","t":"d","k":"_","s":[]},"h":100,"c":"$Q3"}]]
 1:[["children",{"s":"profile","h":104,"c":"$Q2"}]]
-0:{"b":"pPvdpo5GA3ApySV00Nz3x","t":{"t":{"s":"","h":92,"c":"$Q1"}}}
+0:{"b":"21G6fWvIRvz1Va_nfR1s8","t":{"t":{"s":"","h":92,"c":"$Q1"}}}

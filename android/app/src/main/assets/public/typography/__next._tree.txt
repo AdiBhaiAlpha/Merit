@@ -1,0 +1,5 @@
+:HL["/_next/static/chunks/3d005b28c_g9c.css","style"]
+:HL["/fonts/BenSenHandwriting.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"typography","h":96,"c":"$Q2"}]]
+0:{"b":"--mVVTisnrjA4xFPBwVBD","t":{"t":{"s":"","h":84,"c":"$Q1"}}}

@@ -1,0 +1,11 @@
+name = "deshbook"
+compatibility_date = "2024-11-01"
+
+# Cloudflare D1 (free SQL database) — created via API, APAC, read replication on.
+# Terminal usage (with CLOUDFLARE_API_TOKEN set):
+#   wrangler d1 execute deshbook-db --remote --file=schema.sql
+#   node scripts/migrate-to-d1.mjs            (Firebase RTDB -> D1, idempotent)
+[d1_databases]
+binding = "DB"
+database_name = "deshbook-db"
+database_id = "983190a9-c8eb-4024-bce6-903f0809dad5"

@@ -22,7 +22,7 @@ const appJsonLd = {
   applicationCategory: 'SocialNetworkingApplication',
   operatingSystem: 'Android 5.0+',
   softwareVersion: '1.1.0',
-  fileSize: '35.0 MiB',
+  fileSize: '35.3 MiB',
   url: 'https://merit.asf.run/get-app',
   downloadUrl: 'https://github.com/AdiBhaiAlpha/Merit/releases/download/v1.1.0/Merit-Android.apk',
   offers: {

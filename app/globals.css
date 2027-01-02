@@ -59,7 +59,10 @@
        so per-glyph fallback picks SF Pro for Latin and BenSen for Bengali
        inside the same sentence, e.g. "Merit-এ আজকের latest updates". */
     --font-latin: "SF Pro Text", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-    --font-stack: var(--font-latin), "BenSenHandwriting", sans-serif;
+    /* BenSenHandwriting is first but unicode-range-restricted to Bengali, so
+       Bengali always resolves to it (even on Android where system-ui also has
+       Bengali glyphs), while every Latin character falls through to SF Pro. */
+    --font-stack: "BenSenHandwriting", var(--font-latin);
     --font-sans: var(--font-stack);
     --font-pro: var(--font-stack);
     --font-ben: "BenSenHandwriting", var(--font-latin);
@@ -3327,3 +3330,12 @@ select, option { line-height: 1.4; }
 
 /* Long usernames/URLs wrap inside their containers instead of overflowing */
 .post-text a, .comment-text a, .chat-msg a { overflow-wrap: anywhere; }
+
+/* Tailwind preflight is not imported (only theme + utilities), so width:100%
+   containers with horizontal padding default to content-box and clip text on
+   320px screens. Border-box keeps the typographic measure inside the viewport. */
+.single-col, .app-shell { box-sizing: border-box; }
+@media (max-width: 360px) {
+  .bottom-nav a.bn-item { min-width: 0; flex: 1 1 0; padding-inline: 2px; }
+  .bn-create-wrap { flex: none; }
+}

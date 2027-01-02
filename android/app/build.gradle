@@ -16,8 +16,8 @@ android {
         applicationId "com.deshbook.app"
         minSdk 21
         targetSdk 36
-        versionCode 11
-        versionName "1.1.0"
+        versionCode 12
+        versionName "1.1.2"
         multiDexEnabled true
         vectorDrawables.useSupportLibrary = true
     }
@@ -68,7 +68,7 @@ android {
 
     androidResources {
         // Never double-compress already compressed web fonts/images inside APK
-        noCompress += ['woff2', 'png', 'jpg', 'jpeg', 'webp']
+        noCompress += ['woff2', 'ttf', 'png', 'jpg', 'jpeg', 'webp']
     }
 
     // AAPT's default ignore pattern drops asset dirs starting with '_'

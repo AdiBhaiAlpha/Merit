@@ -8,7 +8,7 @@ import { isNativeApp as detectNativeApp } from '@/lib/platform/bridge';
 const APK_URL = 'https://github.com/AdiBhaiAlpha/Merit/releases/download/v1.1.0/Merit-Android.apk';
 const APK_FILENAME = 'Merit-Android.apk';
 const APK_VERSION = '1.1.0';
-const APK_SIZE = '35.3 MiB';
+const APK_SIZE = '35.4 MiB';
 const APK_MIN_ANDROID = 'Android 5.0+ (API 21)';
 
 // Device-aware app download hub (website only).

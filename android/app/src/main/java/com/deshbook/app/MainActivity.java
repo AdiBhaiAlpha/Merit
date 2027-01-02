@@ -277,16 +277,14 @@ public class MainActivity extends AppCompatActivity {
         // Background follows the system Light/Dark appearance from frame one.
         overlay.setBackgroundColor(Color.parseColor(webDark ? "#0D1411" : "#F2F8F4"));
 
-        // Merit TEXT logo (never the PNG icon) centered on screen.
-        TextView logo = new TextView(this);
-        logo.setText("Merit.");
+        // Merit TEXT ICON (merit-logo.svg wordmark, rasterized — never the
+        // ic_launcher PNG icon) centered on screen. App-only: the website
+        // and mobile browser never render this splash.
+        ImageView logo = new ImageView(this);
+        logo.setImageResource(R.drawable.merit_text_logo);
         logo.setContentDescription("Merit");
-        logo.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD_ITALIC));
-        logo.setTextSize(44f);
-        logo.setLetterSpacing(0.02f);
-        logo.setTextColor(Color.parseColor(webDark ? "#3ED598" : "#087C4C"));
-        overlay.addView(logo, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        overlay.addView(logo, new LinearLayout.LayoutParams(dp(210), dp(96)));
 
         LinearLayout dots = new LinearLayout(this);
         dots.setOrientation(LinearLayout.HORIZONTAL);

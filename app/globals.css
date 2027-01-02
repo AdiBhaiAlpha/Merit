@@ -9,10 +9,14 @@
    (251,492 bytes, v1.00, weight 400 only). unicode-range scopes it to Bengali
    + danda so Latin/digits always resolve through the SF Pro/system stack first;
    the browser downloads it lazily only when Bengali text is actually rendered
-   (works offline inside the Android WebView assets). */
+   (works offline inside the Android WebView assets).
+   Audit C3: BenSenHandwriting.woff2 is a pyftsubset subset of the TTF to
+   exactly this unicode-range (95 codepoints, outlines verified identical;
+   65KB vs 246KB). The full TTF remains as a fallback src. */
 @font-face {
   font-family: "BenSenHandwriting";
-  src: url("/fonts/BenSenHandwriting.ttf") format("truetype");
+  src: url("/fonts/BenSenHandwriting.woff2") format("woff2"),
+       url("/fonts/BenSenHandwriting.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;

@@ -153,3 +153,84 @@ Verification: `npm run build` passes (all routes); every fix grep-verified in th
 final tree. PageSpeed re-run is pending the production deployment of this branch —
 judge by mobile CLS (target < 0.1) and LCP load delay. Interactive items in
 sections 4-5 remain untested until a browser-capable pass is run.
+
+## 8. Addendum (2027-01-03, branch arena/ab14a544-merit): remaining UI/UX failure causes
+
+Code-evident findings from a read-only sweep after C1-C6 landed. "Confirmed" =
+directly evidenced in code; magnitudes flagged unverified where a device/PSI
+re-run is required. All items OPEN.
+
+### High
+- **R1 Keyboard/screen-reader users cannot open media.** MediaImage's clickable
+  wrapper is a `<span role="button">` with no tabIndex/key handler
+  (components/MediaImage.jsx, onClick wrapper; 0 onKeyDown in file), and the
+  single-video and grid-cell spans in PostCard.jsx:581,590 have the same
+  pattern. Viewing a photo / playing a video from the feed is keyboard-impossible.
+  Fix: real `<button>` semantics or tabIndex=0 + Enter/Space handler.
+- **R2 PostCard lightbox lacks Escape, scroll-lock and focus handling.**
+  The media lightbox (PostCard.jsx, `media-lightbox` block) is `role="dialog"
+  aria-modal="true"` but has no Escape close, no body scroll lock and no focus
+  management — unlike ShareModal, ReactionsModal and the profile lightbox,
+  which all implement Escape + scroll lock. Background scrolls behind the
+  "modal"; keyboard focus is never moved into or returned from it.
+
+### Medium
+- **R3 Reveal-gated visibility.** `.reveal { opacity: 0 }` (globals.css:203)
+  until IntersectionObserver fires (components/Reveal.jsx). If hydration fails
+  or scripts are blocked, feed content stays invisible (blank page, no-JS).
+  Fast scrolling can also reveal cards late (pop-in gaps). Fix: `<noscript>`
+  override + timed fallback that adds `is-in` regardless of IO.
+- **R4 iOS Safari focus zoom.** All primary inputs are 14-15px
+  (header-search 14 via --font-size-14, .field-input 15px globals.css:424,
+  .comment-form input 14px :546, .conv-search input 14px :747,
+  .chat-input-row input 14.5px :810) — below the 16px threshold, so iPhone
+  Safari auto-zooms on every focus. Fix: 16px inputs under `@media (max-width: 680px)`.
+- **R5 Feed failure masquerades as an empty feed.** getPosts()
+  `.catch(() => null)` falls back to cache then `[]` (app/page.jsx:56-60),
+  rendering the "No posts here yet" empty state — indistinguishable from a
+  genuinely empty feed, with no error message or retry. A hung snapshot
+  likewise leaves the InfinityLoader spinning indefinitely.
+- **R6 Raw full-size `<img>` avatars + shared embeds.** Story cards
+  (app/page.jsx:314 — not even lazy — and :327) and People-you-may-know photos
+  (:380, displayed 160px) load raw avatar files with no optimizer/srcset,
+  competing with LCP bandwidth on mobile data. The shared-post embed
+  (PostCard.jsx shared-embed block) is a raw `<img>` with no dimension reserve
+  (residual CLS) and no optimizer; ShareModal's snapshot also drops
+  images/imagesMeta, so shares of multi-image posts embed at most one image.
+- **R7 Residual CLS sources (magnitude unverified — needs PSI re-run).**
+  (a) Seeded server posts are replaced by live Firebase posts of different
+  heights, moving everything below; (b) unknown-dimension *portrait* posts
+  reserve 4:3 then reclassify to the 1:1 portrait box at decode;
+  (c) font-display swap reflow (smaller after C3); (d) R6 embed images.
+- **R8 Sub-44px icon targets cluster.** .post-menu-btn 32px (globals.css:1059),
+  .post-hide-btn 30px (:954), .icon-btn 36px on mobile (:333),
+  .feed-person-dismiss 24px (:2173, later override wins over the 28px rule).
+  All pass the 24px WCAG-AA audit floor but sit below 44px platform guidance —
+  mis-taps on the most-used mobile controls.
+
+### Low
+- **R9 C4 remainder:** marketplace cards/listings and dashboard thumbnails use
+  `<MediaImage fill>` with no sizes (app/marketplace/page.jsx:111,
+  app/marketplace/[id]/page.jsx:80, dashboard thumbs) — the 620px desktop
+  default candidate is served into ~150-300px displays at q75.
+- **R10 Generic alt text:** every post image is alt="Post image" / "Post photo N"
+  / "Full post media" (PostCard.jsx:570,603,865) — useless for screen readers.
+- **R11 "Create story" card navigates to the user's profile** (app/page.jsx
+  fb-story-create Link href=/profile/<username>) — label/action mismatch.
+- **R12 Tiny-text cluster:** 46 CSS rules at <=11px; bottom-nav labels 10.5px
+  (globals.css:627). Legibility risk for low-vision users.
+- **R13 Feed videos `preload="metadata"`** (PostCard.jsx:582,594): every video
+  post fetches metadata/first-frame data up front (contrast Reels'
+  preload="none"). Data-cost concern on slow connections.
+- **R14 Non-composited motion:** pageIn animates `filter: blur()` on every
+  route change and every `.reveal` carries `will-change` (PSI flagged 3
+  non-composited animations). Reduced-motion users are covered by the global
+  kill-switch (globals.css:629).
+- **R15 Promo popup one-shot:** FeedAppPopup's 12s auto-hide also writes the
+  7-day dismissal, so scrollers who never engaged lose the promo for a week.
+
+Verified NOT problems: global `:focus-visible` outline (globals.css:176);
+reduced-motion coverage; `.post-text` overflow-wrap; ReactionSummary is a real
+`<button>`; Header nav links carry aria-label + aria-current; hide-post button
+is visible at opacity .55 on touch (`@media (hover: none)`); Avatar component
+is optimizer-sized; Reels use preload="none".

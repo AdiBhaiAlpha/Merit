@@ -47,7 +47,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
+          # No dependency cache: every release build installs fresh
+          # from the lockfile so the APK can never embed a stale artifact.
 
       - name: Install web dependencies
         run: npm ci
@@ -65,7 +66,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-          cache: gradle
+          # No Gradle cache either (see above): full fresh assemble.
 
       # GitHub's ubuntu runners usually ship the Android SDK at
       # $ANDROID_HOME, but sdkmanager may not be on PATH (or may be absent

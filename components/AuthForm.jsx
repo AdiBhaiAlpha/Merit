@@ -9,7 +9,7 @@ import { getUsers } from '@/lib/db';
 import { getSession, hashPassword, sanitizeNext, setSession, toSession } from '@/lib/client';
 import { logEvent } from '@/lib/logger';
 import {
-  auth, fbErrorMessage, GoogleAuthProvider, sendEmailVerification, signInWithEmailAndPassword, signInWithPopup, signOutFirebase,
+  fbErrorMessage, GoogleAuthProvider, sendEmailVerification, signInWithEmailAndPassword, signInWithPopup, signOutFirebase,
 } from '@/lib/auth';
 
 const FEATURES = [
@@ -47,7 +47,7 @@ export default function AuthForm() {
     try {
       const provider = new GoogleAuthProvider();
       provider.setCustomParameters({ prompt: 'select_account' });
-      const cred = await signInWithPopup(auth, provider);
+      const cred = await signInWithPopup(null, provider);
       const email = cred.user.email?.toLowerCase() || '';
       const users = (await getUsers().catch(() => [])) || [];
       const found = users.find((u) => u.email?.toLowerCase() === email);
@@ -66,7 +66,7 @@ export default function AuthForm() {
   const resendVerification = async () => {
     setBusy(true); setError(''); setNotice('');
     try {
-      const cred = await signInWithEmailAndPassword(auth, unverifiedEmail, password);
+      const cred = await signInWithEmailAndPassword(null, unverifiedEmail, password);
       await sendEmailVerification(cred.user);
       await signOutFirebase();
       setNotice(`Verification email sent again to ${unverifiedEmail}.`);
@@ -93,7 +93,7 @@ export default function AuthForm() {
       const gmail = found.email && /@gmail\.com$/i.test(found.email) ? found.email.toLowerCase() : '';
       if (gmail) {
         try {
-          const cred = await signInWithEmailAndPassword(auth, gmail, password);
+          const cred = await signInWithEmailAndPassword(null, gmail, password);
           if (!cred.user.emailVerified) {
             setUnverifiedEmail(gmail);
             await signOutFirebase();

@@ -1,5 +1,4 @@
 import './globals.css';
-import { preload } from 'react-dom';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import BottomNav from '@/components/BottomNav';
@@ -51,10 +50,17 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
-  preload('/fonts/BenSenHandwriting.ttf', { as: 'font', type: 'font/ttf', crossOrigin: 'anonymous' });
+  // NOTE: deliberately no preload of BenSenHandwriting.ttf. Its @font-face is
+  // unicode-range-limited to Bengali, so browsers download it lazily only when
+  // Bengali text actually renders. An eager preload forced the 246 KB font
+  // onto every page (including all-Latin ones) in the critical path.
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
+        {/* Avatars/post images are hosted on ImgBB; warming the connection
+            up front speeds up the many small images in the feed. */}
+        <link rel="preconnect" href="https://i.ibb.co" />
+        <link rel="dns-prefetch" href="https://i.ibb.co" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

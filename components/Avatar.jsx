@@ -14,11 +14,13 @@ export default function Avatar({ name = '', src = '', size = 42, ring = true }) 
     >
       {showImg ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt="" className="h-full w-full object-cover" onError={() => setImgError(true)} />
+        <img src={src} alt="" className="h-full w-full object-cover" loading="lazy" decoding="async" onError={() => setImgError(true)} />
       ) : (
-        <span className="grid h-full w-full place-items-center overflow-hidden" aria-label={name || undefined}>
+        // role="img" is required for aria-label to be valid here (Lighthouse
+        // "Elements use prohibited ARIA attributes" otherwise).
+        <span className="grid h-full w-full place-items-center overflow-hidden" role="img" aria-label={name || undefined}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/assets/avatars/default-pfp.svg" alt="" className="h-full w-full" draggable={false} />
+          <img src="/assets/avatars/default-pfp.svg" alt="" className="h-full w-full" draggable={false} loading="lazy" decoding="async" />
         </span>
       )}
     </span>

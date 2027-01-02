@@ -1877,21 +1877,21 @@ html[data-theme="dark"] .feed-person-name { color: #e4e6eb; }
 .pymk-add-btn {
   display: flex; align-items: center; justify-content: center; gap: 6px;
   height: 36px; border-radius: 6px; border: none; cursor: pointer;
-  background: #e7f3ff; color: #0866ff; font-size: 14px; font-weight: 600;
+  background: #e7f3ff; color: #0456d6; font-size: 14px; font-weight: 600;
   transition: background .2s;
 }
 .pymk-add-btn:hover { background: #dbeafe; }
 .pymk-add-btn.is-following { background: #e4e6eb; color: #050505; }
 .feed-people-seeall {
   display: block; text-align: center; padding: 8px 0 2px;
-  color: #0866ff; font-size: 14px; font-weight: 600;
+  color: #0456d6; font-size: 14px; font-weight: 600;
 }
 .feed-people-seeall:hover { text-decoration: underline; }
 
 /* Right-rail suggested friends: Name · Follow (blue text, no big button) */
 .inline-follow-btn {
   background: none; border: none; padding: 0; cursor: pointer;
-  color: #0866ff; font-size: 13.5px; font-weight: 600;
+  color: #0456d6; font-size: 13.5px; font-weight: 600;
 }
 .inline-follow-btn:hover { text-decoration: underline; }
 
@@ -2153,7 +2153,7 @@ html[data-theme="dark"] .site-footer-links { color: #ffffff; }
   box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 5px;
   width: 100%; min-width: 0; height: 32px; padding: 0 8px; flex: none;
   border-radius: 6px; border: none; cursor: pointer; overflow: hidden;
-  background: #e7f3ff; color: #0866ff; font-size: 13px; font-weight: 600;
+  background: #e7f3ff; color: #0456d6; font-size: 13px; font-weight: 600;
   white-space: nowrap; transition: background .15s;
 }
 .pymk-add-btn svg { width: 14px; height: 14px; flex: none; }
@@ -2163,7 +2163,7 @@ html[data-theme="dark"] .site-footer-links { color: #ffffff; }
 html[data-theme="dark"] .feed-person-card { background: #242526; border-color: #3a3b3c; }
 html[data-theme="dark"] .feed-person-dismiss { background: rgba(0,0,0,.5); }
 html[data-theme="dark"] .feed-person-sub { color: #b0b3b8; }
-html[data-theme="dark"] .pymk-add-btn { background: #1b3b5a; color: #6ab4ff; }
+html[data-theme="dark"] .pymk-add-btn { background: #1b3b5a; color: #8fc3ff; }
 html[data-theme="dark"] .pymk-add-btn:hover { background: #244d74; }
 html[data-theme="dark"] .pymk-add-btn.is-following { background: #3a3b3c; color: #b0b3b8; }
 html[data-theme="dark"] .feed-people-seeall { color: #6ab4ff; }

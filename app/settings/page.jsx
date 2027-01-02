@@ -10,7 +10,7 @@ import Sidebar from '@/components/Sidebar';
 import StorageCard from '@/components/StorageCard';
 import { deletePost, deleteUser, getPosts, getUsers, patchUser } from '@/lib/db';
 import { hashPassword, isAnonymousSession, setAnonymousMode, setSession, useSession } from '@/lib/client';
-import { auth, updatePassword } from '@/lib/auth';
+import { updatePassword } from '@/lib/auth';
 import { formatCount, savePrefs, toggleMuteAuthor, usePrefs } from '@/lib/preferences';
 import { isNativeApp } from '@/lib/platform/bridge';
 import { clearSeenHistory, getSeenCount, getTopTopics, removeLearnedTopic, resetInterestProfile } from '@/lib/signals';
@@ -116,7 +116,7 @@ function SettingsContent() {
     try {
       const passwordHash = await hashPassword(newPassword);
       if (record && !String(record.id).startsWith('seed-')) await patchUser(record.id, { passwordHash });
-      if (auth.currentUser) { try { await updatePassword(auth.currentUser, newPassword); } catch {} }
+      try { await updatePassword(null, newPassword); } catch {}
       setNewPassword(''); setConfirmPw('');
       setMsg('Password updated successfully.');
     } catch { setError('Could not update your password.'); }

@@ -135,3 +135,21 @@ Only "/" has automated PSI coverage and a static fetch.
 5. C3 font subset/WOFF2                      6. C4 image sizes/quality
 7. C7/C8 chunk and CSS investigation
 Re-run PageSpeed after deployment promotion; judge by mobile CLS and LCP.
+
+## 7. Fix status (implemented 2027-01-03, branch arena/a2290940-merit)
+
+| Item | Status | Commit(s) | Notes |
+|------|--------|-----------|-------|
+| C1 CLS | Fixed | 181b52a | /post/create awaits dimension probes before submit; unknown-dim compact previews reserve 4:3; feed skeleton minHeight 320->400 |
+| C2 LCP priority | Fixed | 41448a4, repaired in eedb930 | Home feed passes priorityMedia for the first image-bearing post; single + grid first cell. (41448a4 lost the const/prop wiring to a parallel-edit race — caught by grep verification, restored in eedb930 before merge.) |
+| C3 Font | Fixed | 411c4fc | Bengali subset WOFF2 65KB (was 246KB TTF); cmap + glyph outlines verified identical for all 95 codepoints; TTF kept as fallback src |
+| C4 Image sizes | Fixed | eedb930 | Default sizes now calc()-accurate per breakpoint (620px desktop column); feed photos q65 (qualities [65,75] allowed) |
+| C5 Footer targets | Fixed | 05e49d8 | Footer legal row hidden >=681px (rail serves desktop); >=24px targets on both sets |
+| C6 "More" label | Fixed | 1da435d | Visible label now "Legal & help" in sidebar + footer |
+| C7 Legacy JS | Investigated — deferred | — | core-js 3.38.1 runtime is bundled into the main chunk by the framework bundler; not imported by app code (`npm ls core-js` empty) despite the modern browserslist. Unscored ~14KiB; no safe config-only fix identified. Revisit on framework upgrade. |
+| C8 Unused CSS/JS | Deferred — by decision | — | Unscored diagnostics. Splitting the global stylesheet risks FOUC/regressions; i.ibb.co preconnect intentionally kept (serves below-fold user images even though unused in the initial load window). |
+
+Verification: `npm run build` passes (all routes); every fix grep-verified in the
+final tree. PageSpeed re-run is pending the production deployment of this branch —
+judge by mobile CLS (target < 0.1) and LCP load delay. Interactive items in
+sections 4-5 remain untested until a browser-capable pass is run.

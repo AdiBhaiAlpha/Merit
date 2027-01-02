@@ -1,4 +1,5 @@
 import './globals.css';
+import { preload } from 'react-dom';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import BottomNav from '@/components/BottomNav';
@@ -50,6 +51,7 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
+  preload('/fonts/BenSenHandwriting.ttf', { as: 'font', type: 'font/ttf', crossOrigin: 'anonymous' });
   return (
     <html lang="en" suppressHydrationWarning>
       <body>

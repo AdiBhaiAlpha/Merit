@@ -559,7 +559,7 @@ export default function PostCard({
           </div>
         </div>
 
-        {post.text && <p className="mt-2.5 mb-1.5 whitespace-pre-wrap text-[16px] leading-[1.7] max-[680px]:text-[15.5px]">{post.text}</p>}
+        {post.text && <p className="post-text mt-2.5 mb-1.5 whitespace-pre-wrap">{post.text}</p>}
         {mediaItems.length === 1 && mediaItems[0].type === 'image' && (
           <MediaImage
             src={mediaItems[0].src}
@@ -613,7 +613,7 @@ export default function PostCard({
                 <small className="block truncate text-[12px] text-[var(--ink3)]">@{sharedPost.username}{sharedPost.createdAt ? ` · ${timeAgo(sharedPost.createdAt)}` : ''}</small>
               </div>
             </div>
-            {sharedPost.text && <p className="mt-2.5 whitespace-pre-wrap text-[14.5px] leading-[1.6] text-[var(--ink2)]">{sharedPost.text}</p>}
+            {sharedPost.text && <p className="shared-text mt-2.5 whitespace-pre-wrap text-[var(--ink2)]">{sharedPost.text}</p>}
             {sharedPost.image && (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={sharedPost.image} loading="lazy" alt="Shared post image" className="mt-2.5 max-h-[380px] w-full rounded-xl object-contain bg-[#f2f5f3]" />
@@ -742,9 +742,9 @@ export default function PostCard({
                         <div className="comment-bubble">
                           <div className="flex items-center justify-between gap-2">
                             {c.isAnonymous || c.username === 'anonymous' ? (
-                              <span className="text-[13.5px] font-bold text-[var(--g900)]">{c.authorName}</span>
+                              <span className="comment-author text-[var(--g900)]">{c.authorName}</span>
                             ) : (
-                              <Link href={`/profile/${c.username}`} className="text-[13.5px] font-bold text-[var(--g900)] hover:underline">
+                              <Link href={`/profile/${c.username}`} className="comment-author text-[var(--g900)] hover:underline">
                                 {c.authorName}
                               </Link>
                             )}
@@ -753,7 +753,7 @@ export default function PostCard({
                           {c.replyToName && (
                             <span className="text-[11.5px] font-bold text-[var(--g700)]">Reply to @{c.replyToName}</span>
                           )}
-                          <p className="whitespace-pre-wrap break-words text-[14px] leading-[1.55]">{c.text}</p>
+                          <p className="comment-text whitespace-pre-wrap break-words">{c.text}</p>
                         </div>
                         <div className="mt-1 flex items-center gap-3 px-2 text-[11.5px] font-bold text-[var(--ink3)]">
                           <span>{c.createdAt ? timeAgo(c.createdAt) : ''}</span>

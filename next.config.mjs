@@ -7,7 +7,18 @@ const nextConfig = {
   ...(isExport ? { output: 'export', trailingSlash: true } : {}),
   images: {
     ...(isExport ? { unoptimized: true } : {}),
-    remotePatterns: [{ protocol: 'https', hostname: 'i.ibb.co' }],
+    // Optimized variants are immutable (upload URLs are unique per file), so
+    // let the optimizer cache them long-term instead of the 60s default.
+    minimumCacheTTL: 31536000,
+    // Keep in sync with lib/imageSrc.js (isOptimizableImageSrc).
+    remotePatterns: [
+      { protocol: 'https', hostname: 'i.ibb.co' },
+      { protocol: 'https', hostname: '*.googleusercontent.com' },
+      { protocol: 'https', hostname: 'storage.googleapis.com' },
+      { protocol: 'https', hostname: 'firebasestorage.googleapis.com' },
+      { protocol: 'https', hostname: '*.r2.dev' },
+      { protocol: 'https', hostname: '*.r2.cloudflarestorage.com' },
+    ],
   },
   ...(!isExport
     ? {

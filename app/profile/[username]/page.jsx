@@ -245,7 +245,7 @@ export default function ProfilePage() {
     if (!file) return;
     setEditBusy(kind); setEditErr(''); setEditMsg('');
     try {
-      const prepared = await resizeForUpload(file, kind === 'cover' ? 1920 : 1080);
+      const prepared = await resizeForUpload(file, kind === 'cover' ? 1920 : 512);
       const url = await uploadImage(prepared, {
         operation: kind === 'cover' ? 'cover_upload' : 'avatar_upload',
         userId: user?.id || session?.id || '',

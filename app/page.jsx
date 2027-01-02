@@ -337,7 +337,7 @@ export default function Home() {
         {posts === null || snapshot === null ? (
           <div aria-label="Loading posts">
             <div className="flex justify-center py-2"><InfinityLoader size={64} /></div>
-            <div className="grid gap-4"><div className="skeleton" /><div className="skeleton" /><div className="skeleton" /></div>
+            <div className="grid gap-4"><div className="skeleton" style={{ minHeight: 320 }} /><div className="skeleton" style={{ minHeight: 320 }} /><div className="skeleton" style={{ minHeight: 320 }} /></div>
           </div>
         ) : visible.length === 0 ? (
           <section className="glass-card text-center">

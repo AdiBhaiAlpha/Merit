@@ -226,7 +226,7 @@ export default function SignupWizard() {
     if (!file) return;
     setUploading(kind); setError('');
     try {
-      const url = await uploadImage(file);
+      const url = await uploadImage(file, { maxDimension: kind === 'avatar' ? 512 : 1920 });
       if (kind === 'avatar') setAvatar(url); else setCover(url);
     } catch (err) { setError(err.message || 'Image upload failed.'); }
     finally { setUploading(''); }

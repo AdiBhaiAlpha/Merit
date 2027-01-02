@@ -253,6 +253,12 @@ export default function Home() {
     return ordered;
   }, [posts, tab, following, snapshot, prefs.feedMode, prefs.exploreRatio, prefs.mutedAuthors, prefs.showReasons, session?.username]);
 
+  // LCP: only the first post that actually carries an image gets priority
+  // loading (fetchpriority=high). Previously only index 0 qualified, so a
+  // text/video first post left the real LCP image lazy-loaded.
+  const firstImageIndex = visible.findIndex(({ post }) =>
+    (Array.isArray(post.images) && post.images.length > 0) || Boolean(post.image));
+
   const hidePost = useCallback((id) => {
     setPosts((ps) => (ps || []).filter((p) => p.id !== id));
   }, []);
@@ -337,7 +343,7 @@ export default function Home() {
         {posts === null || snapshot === null ? (
           <div aria-label="Loading posts">
             <div className="flex justify-center py-2"><InfinityLoader size={64} /></div>
-            <div className="grid gap-4"><div className="skeleton" style={{ minHeight: 320 }} /><div className="skeleton" style={{ minHeight: 320 }} /><div className="skeleton" style={{ minHeight: 320 }} /></div>
+            <div className="grid gap-4"><div className="skeleton" style={{ minHeight: 400 }} /><div className="skeleton" style={{ minHeight: 400 }} /><div className="skeleton" style={{ minHeight: 400 }} /></div>
           </div>
         ) : visible.length === 0 ? (
           <section className="glass-card text-center">
@@ -350,6 +356,7 @@ export default function Home() {
               <PostCard
                 post={post}
                 index={i}
+                priorityMedia={i === firstImageIndex}
                 reason={reason}
                 refreshId={snapshot.refreshSeed}
                 onHidePost={hidePost}

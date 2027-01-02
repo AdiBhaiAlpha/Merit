@@ -16,7 +16,7 @@ const FOOTER_LINKS = [
   { href: '/legal/advertising', label: 'Advertising' },
   { href: '/legal/ad-choices', label: 'Ad Choices' },
   { href: '/legal/cookies', label: 'Cookies' },
-  { href: '/legal/more', label: 'More' },
+  { href: '/legal/more', label: 'Legal & help', ariaLabel: 'More Merit legal, help and policy pages' },
 ];
 
 const ITEMS = [

@@ -10,6 +10,9 @@ const nextConfig = {
     // Optimized variants are immutable (upload URLs are unique per file), so
     // let the optimizer cache them long-term instead of the 60s default.
     minimumCacheTTL: 31536000,
+    // 65 for feed photos (audit C4: PSI estimated ~68KiB/image savings vs
+    // the q75 default); 75 remains for detail-sensitive contexts.
+    qualities: [65, 75],
     // Keep in sync with lib/imageSrc.js (isOptimizableImageSrc).
     remotePatterns: [
       { protocol: 'https', hostname: 'i.ibb.co' },

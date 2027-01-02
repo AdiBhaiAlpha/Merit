@@ -57,6 +57,7 @@ function AudienceBadge({ audience }) {
 export default function PostCard({
   post,
   index = 0,
+  priorityMedia,
   reason = '',
   refreshId = 0,
   isPinned = false,
@@ -478,6 +479,9 @@ export default function PostCard({
     })),
     ...(Array.isArray(post.videos) ? post.videos.map((v) => (typeof v === 'string' ? { type: 'video', src: v } : { type: 'video', ...v })) : []),
   ];
+  // Callers that know the feed order pass priorityMedia explicitly (home feed:
+  // first image-bearing post); other lists fall back to the first card.
+  const isPriorityMedia = priorityMedia !== undefined ? priorityMedia : index === 0;
   const ts = post.createdAt ? timeAgo(post.createdAt) : '';
   const sharedPost = post.sharedPost || null;
   const shownCommentCount = useMemo(() => Math.max(comments.length, commentsCount), [comments.length, commentsCount]);
@@ -566,7 +570,8 @@ export default function PostCard({
             alt="Post image"
             width={mediaItems[0].w || undefined}
             height={mediaItems[0].h || undefined}
-            priority={index === 0}
+            priority={isPriorityMedia}
+            quality={65}
             compact
             className="post-media-single"
             onClick={() => setLightboxIdx(0)}
@@ -595,7 +600,7 @@ export default function PostCard({
                     {item.duration ? <span className="post-media-duration">{item.duration}</span> : null}
                   </>
                 ) : (
-                  <MediaImage src={item.src} alt={`Post photo ${idx + 1}`} width={item.w || undefined} height={item.h || undefined} fill />
+                  <MediaImage src={item.src} alt={`Post photo ${idx + 1}`} width={item.w || undefined} height={item.h || undefined} fill priority={isPriorityMedia && idx === 0} quality={65} sizes="(max-width: 680px) calc(50vw - 22px), 302px" />
                 )}
                 {idx === 3 && mediaItems.length > 4 && <span className="post-media-more">+{mediaItems.length - 4}</span>}
               </span>

@@ -109,6 +109,8 @@ export default function MediaImage({
       style={wrapStyle}
       onClick={onClick}
       role={onClick ? 'button' : undefined}
+      tabIndex={onClick ? 0 : undefined}
+      onKeyDown={onClick ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick(e); } } : undefined}
       aria-label={onClick ? alt || 'View media' : undefined}
     >
       {isOptimizableImageSrc(src) ? (

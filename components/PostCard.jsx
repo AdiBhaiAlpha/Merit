@@ -578,7 +578,7 @@ export default function PostCard({
           />
         )}
         {mediaItems.length === 1 && mediaItems[0].type === 'video' && (
-          <span className="post-media-single post-media-cell" onClick={() => setLightboxIdx(0)} role="button" aria-label="Play video">
+          <span className="post-media-single post-media-cell" onClick={() => setLightboxIdx(0)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setLightboxIdx(0); } }} aria-label="Play video">
             <video src={mediaItems[0].src} poster={mediaItems[0].poster || undefined} preload="metadata" playsInline muted />
             <span className="post-media-play" aria-hidden="true">▶</span>
             {mediaItems[0].duration ? <span className="post-media-duration">{mediaItems[0].duration}</span> : null}
@@ -587,7 +587,7 @@ export default function PostCard({
         {mediaItems.length > 1 && (
           <div className={`post-media-grid post-media-grid-${Math.min(mediaItems.length, 4)}`} role="group" aria-label={`${mediaItems.length} media items`}>
             {mediaItems.slice(0, 4).map((item, idx) => (
-              <span key={idx} className="post-media-cell" onClick={() => setLightboxIdx(idx)} role="button" aria-label={item.type === 'video' ? 'Play video' : `View photo ${idx + 1}`}>
+              <span key={idx} className="post-media-cell" onClick={() => setLightboxIdx(idx)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setLightboxIdx(idx); } }} aria-label={item.type === 'video' ? 'Play video' : `View photo ${idx + 1}`}>
                 {item.type === 'video' ? (
                   <>
                     {item.src ? (

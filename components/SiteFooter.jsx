@@ -15,7 +15,7 @@ export default function SiteFooter() {
     ['advertising', 'Advertising'],
     ['ad-choices', 'Ad Choices'],
     ['cookies', 'Cookies'],
-    ['more', 'More', 'More Merit legal, help and policy pages'],
+    ['more', 'Legal & help', 'More Merit legal, help and policy pages'],
   ];
 
   return (

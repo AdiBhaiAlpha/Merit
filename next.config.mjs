@@ -36,7 +36,7 @@ const nextConfig = {
             { source: '/auth', destination: '/login', permanent: true },
             { source: '/signup', destination: '/register', permanent: true },
             { source: '/download', destination: '/get-app', permanent: true },
-            { source: '/download/merit-android.apk', destination: 'https://github.com/AdiBhaiAlpha/Merit/releases/download/v1.1.7/Merit-Android.apk', permanent: true },
+            { source: '/download/merit-android.apk', destination: 'https://github.com/AdiBhaiAlpha/Merit/releases/download/v1.1.8/Merit-Android.apk', permanent: true },
           ];
         },
         async headers() {

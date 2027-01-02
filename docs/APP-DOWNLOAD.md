@@ -22,13 +22,13 @@ release asset. Local APK files under `public/downloads/` are ignored by Git and 
 `Merit-Android.apk` to a GitHub Release — no local Android SDK needed:
 
 1. Bump `versionCode` / `versionName` in `android/app/build.gradle` (and
-   `APK_VERSION` below), e.g. `1.1.7` / code `17`.
+   `APK_VERSION` below), e.g. `1.1.8` / code `18`.
 2. Update the release URLs/versions in `app/get-app/page.jsx`,
    `app/get-app/layout.jsx`, and the `/download/merit-android.apk` redirect
-   in `next.config.mjs` to the new tag (e.g. `v1.1.7`). Set `APK_SIZE` /
+   in `next.config.mjs` to the new tag (e.g. `v1.1.8`). Set `APK_SIZE` /
    `fileSize` to the built APK's size after the first build.
 3. Merge to `main`, then run **Actions → Android Release APK → Run workflow**
-   with the version (e.g. `v1.1.7`), or push a `v*.*.*` tag.
+   with the version (e.g. `v1.1.8`), or push a `v*.*.*` tag.
 4. The workflow exports the website (`scripts/export-static.mjs`), copies it
    into `android/app/src/main/assets/public/`, builds the APK, and attaches
    it to the GitHub Release named `Merit Android vX.Y.Z`.

@@ -44,11 +44,19 @@ export default function CreatePostPage() {
     const list = [...picked].filter((f) => f.type.startsWith('image/'));
     if (!list.length) { setError('Only image files are allowed.'); return; }
     setError('');
-    const entries = list.map((f) => ({ file: f, url: URL.createObjectURL(f), w: 0, h: 0 }));
-    entries.forEach((entry) => {
-      const probe = new Image();
-      probe.onload = () => { entry.w = probe.naturalWidth || 0; entry.h = probe.naturalHeight || 0; };
-      probe.src = entry.url;
+    const entries = list.map((f) => {
+      const entry = { file: f, url: URL.createObjectURL(f), w: 0, h: 0, ready: null };
+      // Probe dimensions now, but expose a promise: submit awaits it, so the
+      // stored imagesMeta reliably carries the real aspect ratio (previously
+      // a fast submit raced the async onload and stored 0x0, causing feed CLS).
+      entry.ready = new Promise((resolve) => {
+        const probe = new Image();
+        const timer = setTimeout(resolve, 3000);
+        probe.onload = () => { clearTimeout(timer); entry.w = probe.naturalWidth || 0; entry.h = probe.naturalHeight || 0; resolve(); };
+        probe.onerror = () => { clearTimeout(timer); resolve(); };
+        probe.src = entry.url;
+      });
+      return entry;
     });
     setFiles((prev) => [...prev, ...entries].slice(0, 10));
   };
@@ -81,6 +89,7 @@ export default function CreatePostPage() {
     try {
       const images = [];
       const imagesMeta = [];
+      await Promise.all(files.map((e) => e.ready).filter(Boolean));
       for (const { file, w, h } of files) {
         images.push(await uploadImage(file));
         let tw = w || 0, th = h || 0;

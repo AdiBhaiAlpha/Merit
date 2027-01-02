@@ -39,7 +39,8 @@ function knownSizeFor(src) {
 // - Portrait (ratio < 0.85): 1:1 preview container, whole image visible via contain
 // - Square / near-square (0.85..1.05): natural ratio, full width
 // - Landscape (> 1.05): natural ratio, full width (panorama capped at 3:1 contain)
-// - Unknown dimensions: safe 1:1 placeholder until decode, then reclassify
+// - Unknown dimensions: 4:3 placeholder reserve until decode, then reclassify
+//   (closer to typical photo ratios than 1:1, so the post-decode layout shift is smaller)
 // The wrapper reserves the ratio (no layout shift) and the image is served
 // through the Next.js optimizer (resized + WebP/AVIF) where the source
 // allows it; blob:/data:/unknown-host sources fall back to a plain <img>.
@@ -69,12 +70,13 @@ export default function MediaImage({
 
   const isPortrait = ratio !== null && ratio < 0.85;
   const isPanoramic = ratio !== null && ratio > 3;
-  // Compact preview: portrait → 1:1 square container; unknown → 1:1 safe box;
+  // Compact preview: portrait → 1:1 square container; unknown → 4:3 reserve box
+  // (typical photo ratio, so the shift at decode/reclassify is minimized);
   // square/landscape → their natural ratio (panorama clamped to 3:1).
   const previewRatio = fill
     ? undefined
     : compact
-      ? (ratio === null || isPortrait ? '1 / 1' : isPanoramic ? '3 / 1' : String(ratio))
+      ? (ratio === null ? '4 / 3' : isPortrait ? '1 / 1' : isPanoramic ? '3 / 1' : String(ratio))
       : (ratio === null ? '1 / 1' : isPortrait ? '1 / 1' : isPanoramic ? '3 / 1' : String(ratio));
   const useContain = compact || isPortrait || isPanoramic || ratio === null;
 

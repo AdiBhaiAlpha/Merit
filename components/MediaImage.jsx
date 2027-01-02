@@ -55,6 +55,7 @@ export default function MediaImage({
   onClick,
   compact = false,
   sizes,
+  quality,
 }) {
   const imgRef = useRef(null);
   const [loaded, setLoaded] = useState(false);
@@ -116,7 +117,8 @@ export default function MediaImage({
           src={src}
           alt={alt}
           fill
-          sizes={sizes || '(max-width: 680px) 100vw, 672px'}
+          sizes={sizes || '(max-width: 680px) calc(100vw - 44px), (max-width: 900px) calc(100vw - 280px), 620px'}
+          quality={quality}
           priority={priority}
           loading={priority ? undefined : 'lazy'}
           decoding="async"

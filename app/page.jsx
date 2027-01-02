@@ -356,6 +356,7 @@ export default function Home() {
               <PostCard
                 post={post}
                 index={i}
+                priorityMedia={i === firstImageIndex}
                 reason={reason}
                 refreshId={snapshot.refreshSeed}
                 onHidePost={hidePost}

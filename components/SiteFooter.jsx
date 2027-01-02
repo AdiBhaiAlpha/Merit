@@ -21,9 +21,12 @@ export default function SiteFooter() {
   return (
     <footer className="pb-24 pt-4 text-center text-[12px] text-[var(--ink3)] min-[681px]:pb-6">
       <div>Merit. · 2026 · Connecting people with people</div>
-      <div className="site-footer-links mt-1 flex flex-wrap justify-center gap-x-1.5 gap-y-1 text-[11.5px]">
+      {/* Desktop (>=681px) already shows this legal set in the sidebar rail;
+          rendering it here too duplicated every link and halved their tap
+          targets (audit C5). The footer row now serves only small screens. */}
+      <div className="site-footer-links mt-1 flex flex-wrap justify-center gap-x-2 gap-y-1.5 text-[11.5px] min-[681px]:hidden">
         {links.map(([slug, label, ariaLabel], i) => (
-          <span key={slug}>{i > 0 && <span aria-hidden="true">· </span>}<Link href={`/legal/${slug}`} className="hover:underline" aria-label={ariaLabel}>{label}</Link></span>
+          <span key={slug}>{i > 0 && <span aria-hidden="true">· </span>}<Link href={`/legal/${slug}`} className="inline-flex min-h-[24px] items-center px-1.5 hover:underline" aria-label={ariaLabel}>{label}</Link></span>
         ))}
       </div>
     </footer>

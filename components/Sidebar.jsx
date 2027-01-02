@@ -110,10 +110,10 @@ export default function Sidebar() {
       )}
       <div className="side-footer-note">Merit. · 2026</div>
       <div className="side-footer-links">
-        {FOOTER_LINKS.map(({ href, label }, i) => (
+        {FOOTER_LINKS.map(({ href, label, ariaLabel }, i) => (
           <span key={href} className="inline-flex items-center">
             {i > 0 && <span aria-hidden="true">·</span>}
-            <Link href={href}>{label}</Link>
+            <Link href={href} aria-label={ariaLabel}>{label}</Link>
           </span>
         ))}
       </div>

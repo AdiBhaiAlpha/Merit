@@ -2,6 +2,13 @@
   "name": "deshbook-pages-dev",
   "version": "0.1.0",
   "private": true,
+  "browserslist": [
+    "chrome >= 107",
+    "edge >= 107",
+    "firefox >= 107",
+    "safari >= 16",
+    "samsung >= 19"
+  ],
   "scripts": {
     "dev": "next dev",
     "build": "next build",

@@ -7,7 +7,7 @@ import {
   Loader2, Lock, Mail, MailCheck, MessageSquareText, Phone, RotateCcw, ShieldCheck, Smartphone, UserRound, X,
 } from 'lucide-react';
 import {
-  auth, fbErrorMessage, GoogleAuthProvider, resetPhoneVerifier,
+  fbErrorMessage, getCurrentFirebaseUser, GoogleAuthProvider, resetPhoneVerifier,
   sendPhoneOtp, signInWithPopup, signOutFirebase, updatePassword,
 } from '@/lib/auth';
 import { logEvent, maskPhone } from '@/lib/logger';
@@ -226,7 +226,7 @@ export default function SignupWizard() {
     if (!file) return;
     setUploading(kind); setError('');
     try {
-      const url = await uploadImage(file);
+      const url = await uploadImage(file, { maxDimension: kind === 'avatar' ? 512 : 1920 });
       if (kind === 'avatar') setAvatar(url); else setCover(url);
     } catch (err) { setError(err.message || 'Image upload failed.'); }
     finally { setUploading(''); }
@@ -241,7 +241,7 @@ export default function SignupWizard() {
     try {
       const provider = new GoogleAuthProvider();
       provider.setCustomParameters({ prompt: 'select_account' });
-      const cred = await signInWithPopup(auth, provider);
+      const cred = await signInWithPopup(null, provider);
       const email = (cred.user.email || '').toLowerCase();
       if (!/@gmail\.com$/.test(email)) {
         await signOutFirebase();
@@ -338,12 +338,12 @@ export default function SignupWizard() {
         // Google itself verifies ownership of that mailbox, no link to click.
         const gmail = contact.trim().toLowerCase();
         logEvent('google_signup_started', { emailDomain: 'gmail.com' });
-        let gu = auth.currentUser;
+        let gu = await getCurrentFirebaseUser().catch(() => null);
         const alreadyPicked = gu && gu.email?.toLowerCase() === gmail && googleVerifiedEmail === gmail;
         if (!alreadyPicked) {
           const provider = new GoogleAuthProvider();
           provider.setCustomParameters({ login_hint: gmail, prompt: 'select_account' });
-          const cred = await signInWithPopup(auth, provider);
+          const cred = await signInWithPopup(null, provider);
           gu = cred.user;
           if (!gu.email || gu.email.toLowerCase() !== gmail) {
             await signOutFirebase();
@@ -365,7 +365,7 @@ export default function SignupWizard() {
         return;
       }
       // Phone: Firebase user already exists from OTP sign-in; give it the password.
-      const fbUser = auth.currentUser;
+      const fbUser = await getCurrentFirebaseUser().catch(() => null);
       if (!fbUser) throw new Error('Mobile verification is not complete. Go back a step and verify with the SMS code.');
       await updatePassword(fbUser, password);
       const extra = { email: '', phone: verifiedPhone, phoneVerified: true, emailVerified: false };

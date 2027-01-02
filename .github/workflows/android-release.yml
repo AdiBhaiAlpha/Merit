@@ -1,0 +1,137 @@
+name: Android Release APK
+
+# Builds the Android app (static web export inside the WebView wrapper) and
+# publishes Merit-Android.apk to a GitHub Release.
+#
+# Trigger manually (Actions tab -> "Android Release APK" -> Run workflow,
+# version like v1.1.7) or by pushing a version tag (v*.*.*).
+#
+# Signing: when the ANDROID_KEYSTORE_* secrets are configured the release
+# APK is signed with that permanent keystore. Without them the workflow
+# falls back to a debug-signed APK so the pipeline still produces an
+# installable artifact — debug builds are NOT update-compatible with
+# previous releases, so configure the secrets (see docs/APP-DOWNLOAD.md).
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release tag to create/publish, e.g. v1.1.7'
+        required: true
+        type: string
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Resolve release tag
+        id: tag
+        shell: bash
+        run: |
+          TAG="${{ inputs.version || github.ref_name }}"
+          if ! echo "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "::error::Version must look like v1.2.3 (got: $TAG)"
+            exit 1
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "Release tag: $TAG"
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install web dependencies
+        run: npm ci
+
+      - name: Export static web app for APK
+        run: node scripts/export-static.mjs
+
+      - name: Copy web export into Android assets
+        run: |
+          rm -rf android/app/src/main/assets/public
+          mkdir -p android/app/src/main/assets/public
+          cp -r out/. android/app/src/main/assets/public/
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        shell: bash
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Set up release signing from secrets (when configured)
+        id: signing
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASSWORD" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > android/merit-release.jks
+            printf 'storeFile=merit-release.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
+              "$KEYSTORE_PASSWORD" "$KEY_ALIAS" "$KEY_PASSWORD" > android/keystore.properties
+            echo "mode=release" >> "$GITHUB_OUTPUT"
+            echo "Release signing keystore configured from secrets."
+          else
+            echo "mode=debug" >> "$GITHUB_OUTPUT"
+            echo "::warning::ANDROID_KEYSTORE_* secrets are not configured — building a DEBUG-signed APK. It installs, but cannot update previous releases in place. Add the secrets (see docs/APP-DOWNLOAD.md) and re-run for a properly signed build."
+          fi
+
+      - name: Build release APK (signed)
+        if: steps.signing.outputs.mode == 'release'
+        working-directory: android
+        run: ./gradlew :app:assembleRelease --console=plain
+
+      - name: Build debug APK (fallback, no signing secrets)
+        if: steps.signing.outputs.mode == 'debug'
+        working-directory: android
+        run: ./gradlew :app:assembleDebug --console=plain
+
+      - name: Stage Merit-Android.apk
+        id: artifact
+        shell: bash
+        run: |
+          SRC=""
+          if [ -f android/app/build/outputs/apk/release/app-release.apk ]; then
+            SRC="android/app/build/outputs/apk/release/app-release.apk"
+          elif [ -f android/app/build/outputs/apk/debug/app-debug.apk ]; then
+            SRC="android/app/build/outputs/apk/debug/app-debug.apk"
+          fi
+          if [ -z "$SRC" ]; then
+            echo "::error::No APK produced"
+            find android/app/build/outputs -name '*.apk' || true
+            exit 1
+          fi
+          cp "$SRC" Merit-Android.apk
+          SIZE="$(stat -c%s Merit-Android.apk)"
+          echo "size_bytes=$SIZE" >> "$GITHUB_OUTPUT"
+          ls -lh Merit-Android.apk
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.tag.outputs.tag }}
+          name: Merit Android ${{ steps.tag.outputs.tag }}
+          files: Merit-Android.apk
+          fail_on_unmatched_files: true
+          generate_release_notes: true
+          body: |
+            ${{ steps.signing.outputs.mode == 'debug' && '> ⚠️ **Debug-signed build:** this APK was built without the release keystore secrets, so it is signed with the debug key. It installs fresh, but existing installs must be uninstalled before updating. Add the `ANDROID_KEYSTORE_*` secrets (see `docs/APP-DOWNLOAD.md`) and re-run this workflow for a properly signed build.' || '' }}

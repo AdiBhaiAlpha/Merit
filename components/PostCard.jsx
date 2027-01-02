@@ -57,6 +57,7 @@ function AudienceBadge({ audience }) {
 export default function PostCard({
   post,
   index = 0,
+  priorityMedia,
   reason = '',
   refreshId = 0,
   isPinned = false,
@@ -566,7 +567,7 @@ export default function PostCard({
             alt="Post image"
             width={mediaItems[0].w || undefined}
             height={mediaItems[0].h || undefined}
-            priority={index === 0}
+            priority={isPriorityMedia}
             compact
             className="post-media-single"
             onClick={() => setLightboxIdx(0)}

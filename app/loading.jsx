@@ -1,10 +1,12 @@
 export default function Loading() {
   return (
-    <main className="single-col grid gap-4" aria-label="Loading">
-      <div className="skeleton" style={{ minHeight: 90 }} />
-      <div className="skeleton" />
-      <div className="skeleton" />
-      <p className="text-center text-[13px] font-semibold text-[var(--ink3)]">Loading...</p>
+    <main className="single-col" aria-label="Loading">
+      <div className="grid min-h-[50vh] place-items-center">
+        <div className="flex flex-col items-center gap-4">
+          <span className="text-[44px] font-extrabold italic tracking-tight text-[var(--g700)]">Merit.</span>
+          <span className="cmyk-dots" aria-hidden="true"><i /><i /><i /><i /></span>
+        </div>
+      </div>
     </main>
   );
 }

@@ -25,7 +25,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Lightweight background sync service that checks Firebase Realtime Database for:
+ * Lightweight background sync service that checks Cloudflare D1 (via the /api/db proxy) for:
  *  - Post reactions, comments, replies, shares, mentions, new posts
  *  - New inbox messages & unread counts
  * and displays Facebook Lite / Messenger-style native Android notifications.
@@ -123,7 +123,7 @@ public class SyncService extends Service {
         SharedPreferences sp = getSharedPreferences(PREFS, MODE_PRIVATE);
         String username = sp.getString("username", "");
         String userId = sp.getString("userId", "");
-        String dbUrl = sp.getString("dbUrl", "https://shipu-ai-default-rtdb.firebaseio.com");
+        String dbUrl = sp.getString("dbUrl", "https://merit.asf.run");
         if (username.isEmpty()) {
             stopSelf();
             return;
@@ -157,7 +157,7 @@ public class SyncService extends Service {
         // 2) Conversations (inbox messages — Messenger-style heads-up notifications)
         if (wantMessages) {
             try {
-                String json = httpGet(dbUrl + "/deshbook-v1/conversations/" + enc(username) + ".json");
+                String json = httpGet(dbUrl + "/api/db/conversations/" + enc(username) + ".json");
                 if (json != null && !json.equals("null")) {
                     JSONObject obj = new JSONObject(json);
                     Iterator<String> keys = obj.keys();
@@ -173,13 +173,14 @@ public class SyncService extends Service {
                                 String withName = c.optString("withName", c.optString("withUsername", "বন্ধু"));
                                 String withUser = c.optString("withUsername", "");
                                 String msg = c.optString("lastMessage", "নতুন মেসেজ পাঠিয়েছেন");
-                                NotificationHelper.showEventNotification(
+                                String avatarUrl = c.optString("avatar", "");
+                                android.graphics.Bitmap avatarBmp = avatarUrl.isEmpty() ? null : loadAvatarBitmap(avatarUrl);
+                                NotificationHelper.showMessageNotification(
                                         this,
-                                        NotificationHelper.CH_MESSAGES,
-                                        ("msg:" + cid).hashCode(),
-                                        "deshbook_msg_group",
+                                        cid,
                                         withName,
                                         msg,
+                                        avatarBmp,
                                         withUser.isEmpty() ? "/messages" : "/messages/" + withUser
                                 );
                             }
@@ -225,7 +226,7 @@ public class SyncService extends Service {
     ) {
         boolean changed = false;
         try {
-            String json = httpGet(dbUrl + "/deshbook-v1/notifications/" + enc(nodeKey) + ".json");
+            String json = httpGet(dbUrl + "/api/db/notifications/" + enc(nodeKey) + ".json");
             if (json == null || json.equals("null")) return false;
             JSONObject obj = new JSONObject(json);
             Iterator<String> keys = obj.keys();
@@ -324,6 +325,28 @@ public class SyncService extends Service {
             conn.disconnect();
         }
         return sb.toString();
+    }
+
+    // Small avatar fetch for the message notification/bubble head (best effort).
+    private android.graphics.Bitmap loadAvatarBitmap(String urlStr) {
+        try {
+            HttpURLConnection conn = (HttpURLConnection) new URL(urlStr).openConnection();
+            conn.setConnectTimeout(3000);
+            conn.setReadTimeout(3000);
+            conn.setRequestMethod("GET");
+            if (conn.getResponseCode() != 200) { conn.disconnect(); return null; }
+            java.io.InputStream in = conn.getInputStream();
+            android.graphics.Bitmap bmp = android.graphics.BitmapFactory.decodeStream(in);
+            in.close();
+            conn.disconnect();
+            if (bmp == null) return null;
+            if (Math.max(bmp.getWidth(), bmp.getHeight()) > 144) {
+                bmp = android.graphics.Bitmap.createScaledBitmap(bmp, 144, 144, true);
+            }
+            return bmp;
+        } catch (Exception ignored) {
+            return null;
+        }
     }
 
     private String enc(String s) {

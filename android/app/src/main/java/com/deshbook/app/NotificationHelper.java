@@ -6,8 +6,11 @@ import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.os.Build;
+
+import androidx.core.graphics.drawable.IconCompat;
 
 import androidx.core.app.NotificationCompat;
 
@@ -130,6 +133,70 @@ public final class NotificationHelper {
         }
 
         nm.notify(notifId, b.build());
+    }
+
+    /**
+     * Messenger-style message notification: MessagingStyle with sender name +
+     * avatar, grouped per conversation (tag = conversation id, so follow-up
+     * messages update the same notification/bubble). On Android 11+ the
+     * notification also carries Bubble metadata — if the user has enabled
+     * Bubbles for Merit it appears as a floating chat head that expands to
+     * the conversation; otherwise it behaves as a normal notification.
+     * No accessibility/overlay permission is involved.
+     */
+    public static void showMessageNotification(
+            Context ctx,
+            String conversationId,
+            String senderName,
+            String body,
+            Bitmap avatarBitmap,
+            String deepPath
+    ) {
+        ensureChannels(ctx);
+        NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (nm == null) return;
+
+        Intent open = new Intent(ctx, MainActivity.class);
+        open.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        if (deepPath != null && !deepPath.isEmpty()) {
+            open.putExtra("deep_path", deepPath);
+        }
+        int notifId = ("msg:" + conversationId).hashCode();
+        PendingIntent pi = PendingIntent.getActivity(ctx, notifId, open, pendingFlags());
+
+        androidx.core.app.Person sender = new androidx.core.app.Person.Builder()
+                .setName(senderName == null || senderName.isEmpty() ? "বন্ধু" : senderName)
+                .setIcon(avatarBitmap != null ? IconCompat.createWithBitmap(avatarBitmap) : null)
+                .build();
+
+        NotificationCompat.MessagingStyle style = new NotificationCompat.MessagingStyle("আপনি")
+                .setConversationTitle(senderName)
+                .addMessage(body, System.currentTimeMillis(), sender);
+
+        NotificationCompat.Builder b = new NotificationCompat.Builder(ctx, CH_MESSAGES)
+                .setSmallIcon(R.drawable.ic_stat_deshbook)
+                .setColor(BRAND_COLOR)
+                .setStyle(style)
+                .setGroup("deshbook_msg_" + conversationId)
+                .setGroupSummary(false)
+                .setAutoCancel(true)
+                .setPriority(NotificationCompat.PRIORITY_HIGH)
+                .setDefaults(NotificationCompat.DEFAULT_ALL)
+                .setContentIntent(pi);
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            try {
+                IconCompat bubbleIcon = avatarBitmap != null
+                        ? IconCompat.createWithBitmap(avatarBitmap)
+                        : IconCompat.createWithResource(ctx, R.drawable.ic_stat_deshbook);
+                NotificationCompat.BubbleMetadata bubble = new NotificationCompat.BubbleMetadata.Builder(pi, bubbleIcon)
+                        .setDesiredHeight(600)
+                        .build();
+                b.setBubbleMetadata(bubble);
+            } catch (Exception ignored) {}
+        }
+
+        nm.notify(conversationId, notifId, b.build());
     }
 
     private static int pendingFlags() {

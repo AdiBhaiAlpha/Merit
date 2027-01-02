@@ -3,7 +3,8 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { Award, Bell, Flame, Target, UserPlus, UsersRound, X } from 'lucide-react';
 import Avatar from './Avatar';
-import { dismissRec, getAllFriendRequests, getNotifications, getPosts, getRecDismissals, getRecSnapshot, getUsers, saveRecSnapshot } from '@/lib/db';
+import { dismissRec, getAllFriendRequests, getNotifications, getPosts, getRecDismissals, getRecSnapshot, getUsers, pushNotification, saveRecSnapshot, sendFriendRequest } from '@/lib/db';
+import { resolveRelationship } from '@/lib/relationship';
 import { DISMISS_SUPPRESS_MS, REC_ALGO_VERSION, REC_TTL_MS, reconcileSnapshot, scoreFriendCandidates } from '@/lib/recommendations';
 import { SEED_POSTS } from '@/lib/seed';
 import { isOnline, timeAgo, toggleFollowing, useFollowing, usePresence, useSession } from '@/lib/client';
@@ -74,6 +75,7 @@ export default function RightPanel({ sections } = {}) {
   const [recNames, setRecNames] = useState(null);
   const [dismissedRec, setDismissedRec] = useState(() => new Set());
   const [recentNotifs, setRecentNotifs] = useState([]);
+  const [allReqsState, setAllReqsState] = useState({});
   const [stats, setStats] = useState({ streak: 0, weekly: 0, badges: [] });
 
   useEffect(() => {
@@ -120,6 +122,7 @@ export default function RightPanel({ sections } = {}) {
         getRecDismissals(uid).catch(() => ({})),
         getAllFriendRequests().catch(() => ({})),
       ]);
+      setAllReqsState(allReqs || {});
       const now = Date.now();
       const dismissedActive = new Set(
         Object.entries(dismissals?.friends || {}).filter(([, ts]) => now - Number(ts || 0) < DISMISS_SUPPRESS_MS).map(([u]) => u),
@@ -228,7 +231,28 @@ export default function RightPanel({ sections } = {}) {
       <section className="rp-section">
         <b className="rp-title"><UsersRound size={14} className="text-[var(--g700)]" /> Suggested friends</b>
         <ul className="mt-1 grid gap-0.5">
-          {suggestions.map((u) => (
+          {suggestions.map((u) => {
+            const rel = resolveRelationship({ session, target: u, myFollowing: following, allFriendRequests: allReqsState });
+            const label = rel.primary === 'addFriend' ? 'Add Friend'
+              : rel.primary === 'cancelRequest' ? 'Request Sent'
+              : rel.primary === 'confirm' ? 'Confirm'
+              : rel.primary === 'friends' ? 'Friends'
+              : rel.isFollowing ? 'Following' : 'Follow';
+            const onAction = () => {
+              if (rel.primary === 'addFriend' && session) {
+                const tid = u.id || u.username;
+                setAllReqsState((prev) => ({
+                  ...prev,
+                  [tid]: { ...(prev[tid] || {}), [session.username]: { name: session.name, ts: Date.now() } },
+                }));
+                sendFriendRequest(tid, { username: session.username, name: session.name })
+                  .then(() => pushNotification(tid, { type: 'friend_request', fromName: session.name, fromUsername: session.username, createdAt: Date.now() }))
+                  .catch(() => {});
+              } else if (rel.primary === 'followToggle') {
+                toggleFollowing(u.username);
+              }
+            };
+            return (
             <li key={u.username} className="suggest-row !py-1">
               <Avatar name={u.name} src={u.avatar} size={36} ring={false} />
               <span className="min-w-0 flex-1">
@@ -236,14 +260,15 @@ export default function RightPanel({ sections } = {}) {
                   <Link href={`/profile/${u.username}`} className="suggest-name font-bold text-[var(--ink)] hover:underline">{u.name}</Link>
                   <span className="suggest-follow-chunk">
                     <span className="suggest-dot" aria-hidden="true">·</span>
-                    <button type="button" className="inline-follow-btn" onClick={() => toggleFollowing(u.username)} aria-label={`Follow ${u.name}`}>Follow</button>
+                    <button type="button" className="inline-follow-btn" onClick={onAction} aria-label={`${label} — ${u.name}`}>{label}</button>
                   <button type="button" className="suggest-dismiss-btn" onClick={() => dismissSuggestion(u.username)} aria-label={`Dismiss ${u.name}`}><X size={14} /></button>
                   </span>
                 </span>
                 <small className="block truncate text-[11.5px] text-[var(--ink3)]">@{u.username}</small>
               </span>
             </li>
-          ))}
+            );
+          })}
         </ul>
         {suggestions.length === 0 && <p className="mt-1 text-[12.5px] text-[var(--ink3)]">You already follow everyone.</p>}
       </section>

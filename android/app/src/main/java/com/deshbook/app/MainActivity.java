@@ -22,6 +22,8 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.graphics.Typeface;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
@@ -66,6 +68,9 @@ public class MainActivity extends AppCompatActivity {
     private volatile boolean pageReady = false;
     private boolean splashHidden = false;
     private boolean webDark = false;
+    // Last seen bottom system-bar inset (px). >= ~40dp means three-button
+    // navigation (solid bar); below it gesture navigation (transparent).
+    private int lastNavBottomPx = 0;
     private View splashOverlay;
     private final Handler splashHandler = new Handler(Looper.getMainLooper());
     private Runnable splashTick;
@@ -99,10 +104,11 @@ public class MainActivity extends AppCompatActivity {
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        // Native system splash first (no blank flash), kept until the bundled
-        // app's first page actually finishes loading (with an 8s safety cap).
+        // Native splash dismisses immediately (transparent icon): the first
+        // visible frame is the Merit TEXT logo + colorful dot loader overlay
+        // below, held until the bundled app's first page finishes (8s cap).
         SplashScreen splash = SplashScreen.installSplashScreen(this);
-        splash.setKeepOnScreenCondition(() -> !pageReady && System.currentTimeMillis() - splashStartMs < 8000);
+        splash.setKeepOnScreenCondition(() -> false);
         super.onCreate(savedInstanceState);
 
         webDark = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
@@ -243,12 +249,22 @@ public class MainActivity extends AppCompatActivity {
             // the green Merit header owns the status bar: light icons.
             controller.setAppearanceLightStatusBars(splashOverlay == null || !splashHidden);
             controller.setAppearanceLightNavigationBars(!webDark);
+            // Three-button navigation gets a solid bar behind the system
+            // buttons; gesture navigation stays fully transparent edge-to-edge.
+            boolean threeButton = lastNavBottomPx >= dp(40);
+            getWindow().setNavigationBarColor(threeButton
+                    ? Color.parseColor(webDark ? "#14181D" : "#FFFFFF")
+                    : Color.TRANSPARENT);
         } catch (Exception ignored) {}
     }
 
     private void applyWindowInsets(View root) {
         ViewCompat.setOnApplyWindowInsetsListener(root, (view, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.statusBars() | WindowInsetsCompat.Type.navigationBars());
+            if (bars.bottom != lastNavBottomPx) {
+                lastNavBottomPx = bars.bottom;
+                applyBarAppearance();
+            }
             view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
             return insets;
         });
@@ -258,13 +274,19 @@ public class MainActivity extends AppCompatActivity {
         LinearLayout overlay = new LinearLayout(this);
         overlay.setOrientation(LinearLayout.VERTICAL);
         overlay.setGravity(Gravity.CENTER);
-        overlay.setBackgroundColor(Color.parseColor("#F2F8F4"));
+        // Background follows the system Light/Dark appearance from frame one.
+        overlay.setBackgroundColor(Color.parseColor(webDark ? "#0D1411" : "#F2F8F4"));
 
-        ImageView logo = new ImageView(this);
-        logo.setImageResource(R.drawable.ic_launcher_foreground);
+        // Merit TEXT logo (never the PNG icon) centered on screen.
+        TextView logo = new TextView(this);
+        logo.setText("Merit.");
         logo.setContentDescription("Merit");
-        LinearLayout.LayoutParams logoParams = new LinearLayout.LayoutParams(dp(96), dp(96));
-        overlay.addView(logo, logoParams);
+        logo.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD_ITALIC));
+        logo.setTextSize(44f);
+        logo.setLetterSpacing(0.02f);
+        logo.setTextColor(Color.parseColor(webDark ? "#3ED598" : "#087C4C"));
+        overlay.addView(logo, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         LinearLayout dots = new LinearLayout(this);
         dots.setOrientation(LinearLayout.HORIZONTAL);
@@ -374,6 +396,7 @@ public class MainActivity extends AppCompatActivity {
         if (p.endsWith(".webp")) return "image/webp";
         if (p.endsWith(".woff2")) return "font/woff2";
         if (p.endsWith(".woff")) return "font/woff";
+        if (p.endsWith(".ttf")) return "font/ttf";
         if (p.endsWith(".ico")) return "image/x-icon";
         if (p.endsWith(".txt")) return "text/plain";
         String guessed = URLConnection.guessContentTypeFromName(p);
@@ -490,7 +513,7 @@ public class MainActivity extends AppCompatActivity {
                 ed.putString("userId", o.optString("id", ""));
                 ed.putString("username", o.optString("username", ""));
                 ed.putString("name", o.optString("name", ""));
-                ed.putString("dbUrl", o.optString("dbUrl", "https://shipu-ai-default-rtdb.firebaseio.com"));
+                ed.putString("dbUrl", "https://merit.asf.run");
 
                 JSONObject np = o.optJSONObject("notifPrefs");
                 if (np != null) {
